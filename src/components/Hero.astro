@@ -22,10 +22,10 @@ const t = useTranslations(lang);
     <div class="hero-portrait-wrap">
       <img
         class="hero-portrait"
-        src="/portrait/gael-portrait-transparent.png?v=10"
+        src="/portrait/gael-portrait-transparent.png?v=11"
         alt={lang === "es" ? "Retrato de Gael Montes" : "Portrait of Gael Montes"}
-        width="1113"
-        height="1075"
+        width="1096"
+        height="1079"
         decoding="async"
         fetchpriority="high"
       />
@@ -97,13 +97,16 @@ const t = useTranslations(lang);
   .hero-grid {
     position: absolute;
     inset: 0;
+    /* Visible but subtle editorial guides — dark gray + sparse Acid Lime */
     background-image:
-      linear-gradient(to right, rgba(244, 244, 240, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(244, 244, 240, 0.045) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: radial-gradient(ellipse 85% 70% at 55% 45%, #000 15%, transparent 72%);
-    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 55% 45%, #000 15%, transparent 72%);
-    opacity: 0.7;
+      linear-gradient(to right, rgba(244, 244, 240, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 244, 240, 0.07) 1px, transparent 1px),
+      linear-gradient(to right, rgba(172, 240, 56, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(172, 240, 56, 0.09) 1px, transparent 1px);
+    background-size: 64px 64px, 64px 64px, 256px 256px, 256px 256px;
+    mask-image: radial-gradient(ellipse 90% 75% at 50% 42%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 42%, #000 20%, transparent 78%);
+    opacity: 1;
   }
 
   .hero-watermark {
@@ -156,12 +159,12 @@ const t = useTranslations(lang);
     object-fit: contain;
     object-position: center bottom;
     background: transparent;
-    /* Soft left + bottom dissolve — no hard image bounds */
+    /* Soft left + bottom dissolve — kill hard shoulder cut line */
     -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, #000 12%, #000 100%),
+      linear-gradient(to right, transparent 0%, transparent 4%, rgba(0, 0, 0, 0.35) 10%, #000 22%, #000 100%),
       linear-gradient(to top, transparent 0%, #000 16%, #000 100%);
     mask-image:
-      linear-gradient(to right, transparent 0%, #000 12%, #000 100%),
+      linear-gradient(to right, transparent 0%, transparent 4%, rgba(0, 0, 0, 0.35) 10%, #000 22%, #000 100%),
       linear-gradient(to top, transparent 0%, #000 16%, #000 100%);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
@@ -383,7 +386,7 @@ const t = useTranslations(lang);
       margin-bottom: 1rem;
     }
 
-    /* Name above portrait — ZERO text over face */
+    /* Name fully above portrait — clear gap, no letters behind hair */
     .hero-name {
       order: 2;
       position: relative;
@@ -391,8 +394,9 @@ const t = useTranslations(lang);
       bottom: auto;
       z-index: 5;
       max-width: 100%;
-      margin: 0.75rem 0 0.15rem;
-      font-size: clamp(2.2rem, 11.8vw, 3.75rem);
+      margin: 0.65rem 0 0;
+      padding-bottom: 0;
+      font-size: clamp(2.15rem, 11.5vw, 3.6rem);
       letter-spacing: -0.045em;
     }
 
@@ -403,22 +407,22 @@ const t = useTranslations(lang);
       z-index: 2;
       width: 100%;
       height: auto;
-      /* Clear gap so hair never meets MONTES */
-      margin: 0.85rem auto 0;
+      /* Explicit clear gap under MONTES */
+      margin: 1.35rem auto 0;
       justify-content: center;
     }
 
     .hero-portrait {
-      height: min(48svh, 48dvh, 28rem);
+      height: min(46svh, 46dvh, 26rem);
       width: auto;
-      max-width: min(88vw, 24rem);
+      max-width: min(86vw, 22rem);
       margin-inline: auto;
-      object-position: center 12%;
+      object-position: center 15%;
       -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 16%, #000 86%, transparent 100%),
         linear-gradient(to top, transparent 0%, #000 20%, #000 100%);
       mask-image:
-        linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 16%, #000 86%, transparent 100%),
         linear-gradient(to top, transparent 0%, #000 20%, #000 100%);
     }
 
@@ -454,15 +458,15 @@ const t = useTranslations(lang);
 
   @media (max-width: 420px) {
     .hero-name {
-      font-size: clamp(2rem, 11vw, 3.1rem);
+      font-size: clamp(1.95rem, 10.8vw, 3rem);
     }
 
     .hero-portrait-wrap {
-      margin-top: 0.7rem;
+      margin-top: 1.15rem;
     }
 
     .hero-portrait {
-      height: min(44svh, 24rem);
+      height: min(42svh, 22rem);
     }
   }
 
