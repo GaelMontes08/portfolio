@@ -1,0 +1,37 @@
+---
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="about" class="relative scroll-mt-24 border-t border-white/5 py-24 md:py-32">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:px-8">
+    <div>
+      <h2 class="font-display text-4xl font-bold tracking-[-0.03em] text-foam md:text-5xl">
+        {t('about.heading')}
+      </h2>
+      <p class="mt-4 text-sm uppercase tracking-[0.18em] text-lime">
+        {t('about.location')}
+      </p>
+    </div>
+    <div>
+      <p class="max-w-[58ch] text-lg leading-relaxed text-foam-dim md:text-xl">
+        {t('about.body')}
+      </p>
+      <img
+        src="/portrait/gael-portrait-2.webp"
+        alt=""
+        width="700"
+        height="560"
+        class="mt-10 hidden max-h-72 w-full object-cover object-[center_15%] opacity-90 md:block"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>

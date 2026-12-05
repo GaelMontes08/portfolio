@@ -1,0 +1,58 @@
+---
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+import { contact } from '@/data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="contact" class="relative scroll-mt-24 border-t border-white/5 py-24 md:py-32">
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-[radial-gradient(ellipse_at_bottom,color-mix(in_oklab,var(--color-lime)_16%,transparent),transparent_70%)]" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-6xl px-5 md:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-4xl font-bold tracking-[-0.03em] text-foam md:text-5xl">
+        {t('contact.heading')}
+      </h2>
+      <p class="mt-4 text-base text-foam-dim md:text-lg">
+        {t('contact.support')}
+      </p>
+    </div>
+
+    <ul class="mt-14 grid list-none gap-8 p-0 sm:grid-cols-2">
+      <li>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-lime">{t('contact.email')}</p>
+        <a class="mt-2 inline-block text-lg text-foam no-underline hover:text-lime" href={`mailto:${contact.email}`}>
+          {contact.email}
+        </a>
+      </li>
+      <li>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-lime">{t('contact.whatsapp')}</p>
+        <a
+          class="mt-2 inline-block text-lg text-foam no-underline hover:text-lime"
+          href={`https://wa.me/${contact.whatsapp.replace('+', '')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {contact.whatsappDisplay}
+        </a>
+      </li>
+      <li>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-lime">{t('contact.x')}</p>
+        <a class="mt-2 inline-block text-lg text-foam no-underline hover:text-lime" href={contact.x} target="_blank" rel="noopener noreferrer">
+          {contact.xHandle}
+        </a>
+      </li>
+      <li>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-lime">{t('contact.linkedin')}</p>
+        <a class="mt-2 inline-block text-lg text-foam no-underline hover:text-lime" href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+          linkedin.com/in/gael-montes
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import type { Lang, UiKey } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+import { campaigns } from '@/data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="marketing" class="relative scroll-mt-24 border-t border-white/5 py-24 md:py-32">
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-4xl font-bold tracking-[-0.03em] text-foam md:text-5xl">
+        {t('marketing.heading')}
+      </h2>
+      <p class="mt-4 text-base text-foam-dim md:text-lg">
+        {t('marketing.support')}
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-10 md:grid-cols-2">
+      {
+        campaigns.map((campaign) => (
+          <article class="border-t border-lime/40 pt-8">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-foam-dim">
+              {t('marketing.client')}: {campaign.client}
+            </p>
+            <h3 class="mt-3 font-display text-2xl font-semibold tracking-[-0.02em] text-foam">
+              {t(campaign.titleKey as UiKey)}
+            </h3>
+            <p class="mt-4 text-sm text-foam-dim">
+              <span class="text-lime">{t('marketing.goal')}:</span>{' '}
+              {t(campaign.goalKey as UiKey)}
+            </p>
+            <a
+              href={campaign.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-6 inline-flex text-sm font-semibold text-foam no-underline transition-colors hover:text-lime"
+            >
+              {t('marketing.open')} →
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

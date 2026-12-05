@@ -1,0 +1,58 @@
+---
+import type { Lang, UiKey } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+import { projects } from '@/data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="work" class="relative scroll-mt-24 border-t border-white/5 py-24 md:py-32">
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-4xl font-bold tracking-[-0.03em] text-foam md:text-5xl">
+        {t('work.heading')}
+      </h2>
+      <p class="mt-4 text-base text-foam-dim md:text-lg">
+        {t('work.support')}
+      </p>
+    </div>
+
+    <ul class="mt-14 list-none space-y-0 p-0">
+      {
+        projects.map((project) => (
+          <li class="group border-t border-white/10 py-8 last:border-b">
+            <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+              <div class="max-w-2xl">
+                <div class="mb-3 flex items-center gap-3">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-lime">
+                    {project.kind === 'client' ? t('work.client') : t('work.personal')}
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-foam md:text-3xl">
+                  {t(project.titleKey as UiKey)}
+                </h3>
+                <p class="mt-3 max-w-[52ch] text-sm text-foam-dim md:text-base">
+                  {t(project.descKey as UiKey)}
+                </p>
+              </div>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-foam no-underline transition-colors hover:text-lime"
+              >
+                {t('work.visit')}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
