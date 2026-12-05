@@ -19,10 +19,10 @@ const t = useTranslations(lang);
     <div class="hero-portrait-wrap" aria-hidden="false">
       <img
         class="hero-portrait"
-        src="/portrait/gael-portrait-transparent.webp?v=5"
+        src="/portrait/gael-portrait-transparent.webp?v=6"
         alt={lang === "es" ? "Retrato de Gael Montes" : "Portrait of Gael Montes"}
         width="1145"
-        height="1374"
+        height="1252"
         decoding="async"
         fetchpriority="high"
       />
@@ -112,7 +112,7 @@ const t = useTranslations(lang);
     max-height: none;
     max-width: none;
     object-fit: contain;
-    object-position: 55% 18%;
+    object-position: 52% 8%;
     /* Soft blend — no rectangular image bounds */
     -webkit-mask-image: linear-gradient(
       to top,
@@ -304,17 +304,17 @@ const t = useTranslations(lang);
       width: 100%;
       height: auto;
       /* Pull portrait up under the name for depth + tighter gap */
-      margin: -2.75rem 0 -0.5rem;
-      max-height: min(62svh, 62dvh, 36rem);
+      margin: -3.5rem 0 -0.75rem;
+      max-height: min(64svh, 64dvh, 38rem);
       flex: 1 1 auto;
       min-height: 14rem;
     }
 
     .hero-portrait {
-      height: min(62svh, 62dvh, 36rem);
+      height: min(64svh, 64dvh, 38rem);
       width: auto;
-      max-width: min(100vw, 28rem);
-      object-position: center 12%;
+      max-width: min(100vw, 30rem);
+      object-position: center 5%;
       -webkit-mask-image: linear-gradient(
         to top,
         transparent 0%,
