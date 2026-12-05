@@ -32,34 +32,6 @@ export const projects: Project[] = [
     href: 'https://www.hotelcasadeljaguar.com/',
     github: 'https://github.com/GaelMontes08/hotel-casa-del-jaguar',
   },
-  {
-    id: 'ayahuasca',
-    kind: 'personal',
-    titleKey: 'work.ayahuasca',
-    descKey: 'work.ayahuascaDesc',
-    href: 'https://ayahuasca-iquitos.vercel.app',
-  },
-  {
-    id: 'hamacas',
-    kind: 'personal',
-    titleKey: 'work.hamacas',
-    descKey: 'work.hamacasDesc',
-    href: 'https://casa-de-las-hamacas.vercel.app',
-  },
-  {
-    id: 'tech-blog',
-    kind: 'personal',
-    titleKey: 'work.techBlog',
-    descKey: 'work.techBlogDesc',
-    href: 'https://iquitostech.com',
-  },
-  {
-    id: 'tech',
-    kind: 'personal',
-    titleKey: 'work.tech',
-    descKey: 'work.techDesc',
-    href: 'https://iquitostech.net',
-  },
 ];
 
 export const campaigns = [
