@@ -8,60 +8,105 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const year = new Date().getFullYear();
 ---
 
-<section id="top" class="relative min-h-[100svh] overflow-hidden pt-20">
-  <div class="absolute inset-0">
-    <img
-      src="/portrait/gael-portrait-1.webp"
-      alt={t('hero.brand')}
-      width="1402"
-      height="1122"
-      class="motion-portrait h-full w-full object-cover object-[center_20%] md:object-[68%_18%]"
-      fetchpriority="high"
-    />
-    <div
-      class="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/25 md:via-ink/70 md:to-transparent"
-      aria-hidden="true"
-    >
+<section id="top" class="hero relative isolate min-h-[100svh] overflow-hidden pt-[4.5rem]">
+  <div class="hero-bg absolute inset-0" aria-hidden="true">
+    <div class="hero-grid absolute inset-0"></div>
+    <div class="hero-glow absolute inset-0"></div>
+  </div>
+
+  <p
+    class="hero-bg-type pointer-events-none absolute left-1/2 top-[12%] z-0 -translate-x-1/2 select-none font-display text-[18vw] font-extrabold uppercase leading-none tracking-[-0.06em] text-foam/[0.045] md:left-[42%] md:top-[8%] md:text-[14vw] lg:text-[12rem]"
+    aria-hidden="true"
+  >
+    {t('hero.bgType')}
+  </p>
+
+  <div class="relative z-10 mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-6xl grid-cols-1 items-end px-5 pb-10 md:grid-cols-[1.05fr_0.95fr] md:items-stretch md:px-8 md:pb-0 lg:max-w-7xl">
+    <div class="relative z-20 flex flex-col justify-between gap-10 py-8 md:py-14 lg:py-16">
+      <div class="max-w-xl">
+        <p class="hero-rise text-[11px] font-semibold uppercase tracking-[0.22em] text-lime">
+          {t('hero.label')}
+        </p>
+        <p class="hero-rise-delay mt-5 max-w-[22ch] font-display text-2xl font-bold uppercase leading-[1.15] tracking-[-0.02em] text-foam text-balance sm:text-3xl md:max-w-[18ch] md:text-[2.15rem] lg:text-4xl">
+          {t('hero.support')}
+        </p>
+      </div>
+
+      <div class="hero-rise-delay-2 relative z-20 pb-2 md:pb-10">
+        <p class="mb-3 text-[11px] tracking-[0.18em] text-foam-dim">©{year}</p>
+        <h1 class="font-display text-[14vw] font-extrabold uppercase leading-[0.88] tracking-[-0.05em] text-foam sm:text-[4.5rem] md:text-[5.5rem] lg:text-[6.75rem]">
+          <span class="block">Gael</span>
+          <span class="block md:-mt-1">Montes</span>
+        </h1>
+      </div>
     </div>
-    <div
-      class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40"
-      aria-hidden="true"
-    >
-    </div>
-    <div
-      class="motion-glow pointer-events-none absolute -left-24 top-1/4 h-72 w-72 rounded-full bg-lime/20 blur-3xl"
-      aria-hidden="true"
-    >
+
+    <div class="relative z-10 flex min-h-[52vh] items-end justify-center md:min-h-0 md:items-stretch md:justify-end">
+      <div class="hero-portrait-wrap relative h-full w-full max-w-[34rem] md:max-w-none">
+        <picture>
+          <source srcset="/portrait/gael-portrait-transparent.webp" type="image/webp" />
+          <img
+            src="/portrait/gael-portrait-transparent.png"
+            alt={t('hero.brand')}
+            width="1145"
+            height="1374"
+            class="hero-portrait relative z-10 mx-auto h-[min(72vh,40rem)] w-auto object-contain object-bottom md:absolute md:inset-x-0 md:bottom-0 md:mx-auto md:h-[min(88vh,52rem)] md:max-w-[115%]"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-ink via-ink/70 to-transparent md:h-36" aria-hidden="true"></div>
+
+        <aside
+          class="hero-card hero-card-disciplines absolute left-0 top-[12%] z-30 hidden w-[11.5rem] rounded-md border border-white/10 bg-ink/55 p-3 backdrop-blur-md sm:left-[-0.5rem] md:left-[-1.5rem] md:top-[18%] md:block lg:left-0"
+        >
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-lime">{t('hero.disciplinesTitle')}</p>
+          <ul class="mt-2 space-y-1.5 text-[12px] leading-snug text-foam">
+            <li>{t('hero.discMarketing')}</li>
+            <li>{t('hero.discDesign')}</li>
+            <li>{t('hero.discWeb')}</li>
+          </ul>
+        </aside>
+
+        <a
+          href={sectionHref(lang, 'contact')}
+          class="hero-card hero-card-profile group absolute bottom-[18%] right-0 z-30 flex max-w-[15rem] items-center gap-3 rounded-md border border-white/10 bg-ink/70 p-2.5 no-underline backdrop-blur-md transition-colors hover:border-lime/50 sm:right-2 md:bottom-[22%] md:right-0 lg:right-4"
+        >
+          <img
+            src="/portrait/gael-portrait-transparent.webp"
+            alt=""
+            width="44"
+            height="44"
+            class="h-11 w-11 rounded-full object-cover object-top ring-1 ring-white/15"
+            loading="lazy"
+          />
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-sm font-semibold text-foam">{t('hero.brand')}</span>
+            <span class="block truncate text-[11px] text-foam-dim">{t('hero.role')}</span>
+          </span>
+          <span
+            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-lime text-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="sr-only">{t('hero.profileCta')}</span>
+        </a>
+      </div>
     </div>
   </div>
 
-  <div class="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] max-w-6xl flex-col justify-end px-5 pb-16 pt-10 md:justify-center md:px-8 md:pb-24">
-    <div class="max-w-xl">
-      <p class="motion-rise mb-5 font-display text-4xl font-extrabold tracking-[-0.03em] text-foam sm:text-5xl md:text-6xl">
-        {t('hero.brand')}
-      </p>
-      <h1 class="motion-rise-delay max-w-[18ch] font-display text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-foam text-balance sm:text-3xl md:text-4xl">
-        {t('hero.headline')}
-      </h1>
-      <p class="motion-rise-delay-2 mt-5 max-w-[38ch] text-base text-foam-dim md:text-lg">
-        {t('hero.support')}
-      </p>
-      <div class="motion-rise-delay-2 mt-8 flex flex-wrap items-center gap-3">
-        <a
-          href={sectionHref(lang, 'work')}
-          class="inline-flex rounded-sm bg-lime px-5 py-3 text-sm font-semibold text-ink no-underline transition-opacity hover:opacity-90"
-        >
-          {t('hero.cta')}
-        </a>
-        <a
-          href={sectionHref(lang, 'contact')}
-          class="inline-flex rounded-sm border border-foam/30 px-5 py-3 text-sm font-semibold text-foam no-underline transition-colors hover:border-lime hover:text-lime"
-        >
-          {t('hero.ctaSecondary')}
-        </a>
-      </div>
+  <!-- Mobile disciplines strip (cards repositioned; not over face) -->
+  <div class="relative z-20 mx-auto max-w-6xl px-5 pb-8 md:hidden">
+    <div class="flex gap-2 overflow-x-auto pb-1">
+      <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discMarketing')}</span>
+      <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discDesign')}</span>
+      <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discWeb')}</span>
     </div>
   </div>
 </section>
