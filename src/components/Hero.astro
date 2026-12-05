@@ -1,6 +1,6 @@
 ---
-import type { Lang } from "../i18n/ui";
-import { useTranslations } from "../i18n/utils";
+import type { Lang } from '@/i18n/ui';
+import { sectionHref, useTranslations } from '@/i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -8,551 +8,127 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const year = new Date().getFullYear();
 ---
 
-<section class="hero" id="top" aria-label={t("nav.home")}>
-  <div class="hero-bg" aria-hidden="true">
-    <div class="hero-gradient"></div>
-    <div class="hero-grid"></div>
-    <span class="hero-watermark">CREATIVE</span>
+<section id="top" class="hero relative isolate min-h-[100svh] overflow-hidden pt-[4.5rem]">
+  <div class="hero-bg absolute inset-0" aria-hidden="true">
+    <div class="hero-grid absolute inset-0"></div>
+    <div class="hero-glow absolute inset-0"></div>
   </div>
 
-  <div class="hero-stage">
-    <!-- Large dominant portrait — center-right -->
-    <div class="hero-portrait-wrap">
-      <img
-        class="hero-portrait"
-        src="/portrait/gael-portrait-transparent.png?v=11"
-        alt={lang === "es" ? "Retrato de Gael Montes" : "Portrait of Gael Montes"}
-        width="1096"
-        height="1079"
-        decoding="async"
-        fetchpriority="high"
-      />
-    </div>
+  <p
+    class="hero-bg-type pointer-events-none absolute left-1/2 top-[12%] z-0 -translate-x-1/2 select-none font-display text-[18vw] font-extrabold uppercase leading-none tracking-[-0.06em] text-foam/[0.045] md:left-[42%] md:top-[8%] md:text-[14vw] lg:text-[12rem]"
+    aria-hidden="true"
+  >
+    {t('hero.bgType')}
+  </p>
 
-    <!-- Upper-left copy -->
-    <div class="hero-intro">
-      <p class="hero-label">{t("hero.label")}</p>
-      <p class="hero-support">{t("hero.support")}</p>
-      <div class="hero-actions">
-        <a class="btn-ghost" href="#work">{t("hero.ctaWork")}</a>
-        <a class="btn-ghost" href="#contact">{t("hero.ctaContact")}</a>
+  <div class="relative z-10 mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-6xl grid-cols-1 items-end px-5 pb-10 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:pb-0 lg:max-w-7xl">
+    <div class="relative z-20 flex min-w-0 flex-col justify-between gap-10 py-8 md:py-14 lg:py-16">
+      <div class="max-w-xl">
+        <p class="hero-rise text-[11px] font-semibold uppercase tracking-[0.22em] text-lime">
+          {t('hero.label')}
+        </p>
+        <p class="hero-rise-delay mt-5 max-w-[22ch] font-display text-2xl font-bold uppercase leading-[1.15] tracking-[-0.02em] text-foam text-balance sm:text-3xl md:max-w-[18ch] md:text-[2.15rem] lg:text-4xl">
+          {t('hero.support')}
+        </p>
+      </div>
+
+      <div class="hero-rise-delay-2 relative z-20 pb-2 md:pb-10">
+        <p class="mb-3 text-[11px] tracking-[0.18em] text-foam-dim">©{year}</p>
+        <h1 class="font-display text-[12.5vw] font-extrabold uppercase leading-[0.88] tracking-[-0.05em] text-foam sm:text-[4.5rem] md:text-[5.5rem] lg:text-[6.75rem]">
+          <span class="block">Gael</span>
+          <span class="block md:-mt-1">Montes</span>
+        </h1>
       </div>
     </div>
 
-    <!-- Huge name — lower-left; shoulder overlap only -->
-    <h1 class="hero-name">
-      <span class="hero-name-line">GAEL</span>
-      <span class="hero-name-line">MONTES</span>
-    </h1>
+    <div class="relative z-10 flex min-h-0 min-w-0 items-end justify-center lg:min-h-0 lg:items-stretch lg:justify-end">
+      <div class="hero-portrait-wrap relative h-full w-full max-w-[34rem] lg:max-w-none">
+        <picture>
+          <source srcset="/portrait/gael-portrait-transparent.webp" type="image/webp" />
+          <img
+            src="/portrait/gael-portrait-transparent.png"
+            alt={t('hero.brand')}
+            width="1145"
+            height="1374"
+            class="hero-portrait relative z-10 mx-auto object-contain object-bottom lg:absolute lg:left-auto lg:mx-0"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
 
-    <!-- Floating disciplines card -->
-    <aside class="hero-card hero-card-disciplines" aria-label={t("hero.disciplinesTitle")}>
-      <p class="hero-card-kicker">{t("hero.disciplinesTitle")}</p>
-      <ul class="hero-card-list">
-        <li>{t("hero.discMarketing")}</li>
-        <li>{t("hero.discDesign")}</li>
-        <li>{t("hero.discWeb")}</li>
-      </ul>
-    </aside>
+        <aside
+          class="hero-card hero-card-disciplines absolute left-0 top-[12%] z-30 hidden w-[11.5rem] rounded-md border border-white/10 bg-ink/55 p-3 backdrop-blur-md lg:left-[-28%] lg:top-[44%] lg:block"
+        >
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-lime">{t('hero.disciplinesTitle')}</p>
+          <ul class="mt-2 space-y-1.5 text-[12px] leading-snug text-foam">
+            <li>{t('hero.discMarketing')}</li>
+            <li>{t('hero.discDesign')}</li>
+            <li>{t('hero.discWeb')}</li>
+          </ul>
+        </aside>
 
-    <!-- Floating profile card -->
-    <a class="hero-card hero-card-profile" href="#contact">
-      <span class="hero-card-profile-text">
-        <span class="hero-card-profile-name">{t("hero.brand")}</span>
-        <span class="hero-card-profile-role">{t("hero.role")}</span>
+        <a
+          href={sectionHref(lang, 'contact')}
+          class="hero-card hero-card-profile group absolute bottom-[18%] right-0 z-30 hidden w-[15.25rem] shrink-0 items-center gap-3 rounded-md border border-white/10 bg-ink/70 p-2.5 no-underline backdrop-blur-md transition-colors hover:border-lime/50 lg:bottom-[22%] lg:right-4 lg:flex"
+        >
+          <img
+            src="/portrait/gael-portrait-transparent.webp"
+            alt=""
+            width="44"
+            height="44"
+            class="h-11 w-11 rounded-full object-cover object-top ring-1 ring-white/15"
+            loading="lazy"
+          />
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-sm font-semibold text-foam">{t('hero.brand')}</span>
+            <span class="block truncate text-[11px] text-foam-dim">{t('hero.role')}</span>
+          </span>
+          <span
+            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-lime text-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="sr-only">{t('hero.profileCta')}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile: cards restacked under portrait (never over face) -->
+  <div class="relative z-20 mx-auto flex max-w-6xl flex-col gap-3 px-5 pb-10 lg:hidden">
+    <div class="flex gap-2 overflow-x-auto pb-1">
+      <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discMarketing')}</span>
+      <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discDesign')}</span>
+      <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discWeb')}</span>
+    </div>
+    <a
+      href={sectionHref(lang, 'contact')}
+      class="group flex items-center gap-3 rounded-md border border-white/10 bg-ink/70 p-2.5 no-underline backdrop-blur-md"
+    >
+      <img
+        src="/portrait/gael-portrait-transparent.webp"
+        alt=""
+        width="44"
+        height="44"
+        class="h-11 w-11 rounded-full object-cover object-top ring-1 ring-white/15"
+        loading="lazy"
+      />
+      <span class="min-w-0 flex-1">
+        <span class="block truncate text-sm font-semibold text-foam">{t('hero.brand')}</span>
+        <span class="block truncate text-[11px] text-foam-dim">{t('hero.role')}</span>
       </span>
-      <span class="hero-card-arrow" aria-hidden="true">→</span>
+      <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-lime text-ink" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
+      <span class="sr-only">{t('hero.profileCta')}</span>
     </a>
   </div>
 </section>
-
-<style>
-  .hero {
-    position: relative;
-    min-height: 100svh;
-    min-height: 100dvh;
-    overflow: hidden;
-    background: #050505;
-    color: #f4f4f0;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .hero-gradient {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 70% 55% at 72% 42%, rgba(172, 240, 56, 0.055), transparent 58%),
-      radial-gradient(ellipse 50% 40% at 12% 78%, rgba(255, 255, 255, 0.03), transparent 55%),
-      linear-gradient(165deg, #0c0e0a 0%, #070707 42%, #000 100%);
-  }
-
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    /* Visible but subtle editorial guides — dark gray + sparse Acid Lime */
-    background-image:
-      linear-gradient(to right, rgba(244, 244, 240, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(244, 244, 240, 0.07) 1px, transparent 1px),
-      linear-gradient(to right, rgba(172, 240, 56, 0.09) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(172, 240, 56, 0.09) 1px, transparent 1px);
-    background-size: 64px 64px, 64px 64px, 256px 256px, 256px 256px;
-    mask-image: radial-gradient(ellipse 90% 75% at 50% 42%, #000 20%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 42%, #000 20%, transparent 78%);
-    opacity: 1;
-  }
-
-  .hero-watermark {
-    position: absolute;
-    left: -0.1em;
-    top: 38%;
-    transform: translateY(-50%);
-    font-family: "Syne", system-ui, sans-serif;
-    font-weight: 800;
-    font-size: clamp(5.5rem, 22vw, 17rem);
-    line-height: 0.85;
-    letter-spacing: -0.06em;
-    color: rgba(244, 244, 240, 0.035);
-    white-space: nowrap;
-    user-select: none;
-  }
-
-  .hero-stage {
-    position: relative;
-    z-index: 1;
-    min-height: 100svh;
-    min-height: 100dvh;
-    width: min(100%, 96rem);
-    margin-inline: auto;
-    padding:
-      clamp(5.5rem, 10vh, 7rem)
-      clamp(1.15rem, 3.5vw, 3.25rem)
-      clamp(1.5rem, 4vh, 2.75rem);
-  }
-
-  /* —— Portrait: large, center-right, soft left blend —— */
-  .hero-portrait-wrap {
-    position: absolute;
-    z-index: 2;
-    top: clamp(3rem, 6vh, 5rem);
-    right: clamp(-1vw, 2vw, 4vw);
-    bottom: 0;
-    width: min(58vw, 46rem);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    pointer-events: none;
-  }
-
-  /* Extra soft veil over left shoulder cut — reliable without mask-composite */
-  .hero-portrait-wrap::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: linear-gradient(
-      to right,
-      #050505 0%,
-      rgba(5, 5, 5, 0.85) 6%,
-      rgba(5, 5, 5, 0.35) 14%,
-      transparent 28%
-    );
-  }
-
-  .hero-portrait {
-    display: block;
-    position: relative;
-    z-index: 1;
-    width: auto;
-    height: min(90svh, 90dvh, 52rem);
-    max-width: none;
-    object-fit: contain;
-    object-position: center bottom;
-    background: transparent;
-    /* Soft left + bottom dissolve — kill hard shoulder cut line */
-    -webkit-mask-image: linear-gradient(
-      95deg,
-      transparent 0%,
-      transparent 8%,
-      rgba(0, 0, 0, 0.25) 16%,
-      #000 32%,
-      #000 100%
-    );
-    mask-image: linear-gradient(
-      95deg,
-      transparent 0%,
-      transparent 8%,
-      rgba(0, 0, 0, 0.25) 16%,
-      #000 32%,
-      #000 100%
-    );
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-    animation: hero-rise 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .hero-portrait-wrap::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 28%;
-    z-index: 3;
-    pointer-events: none;
-    background: linear-gradient(to top, #050505 0%, transparent 100%);
-  }
-
-  /* —— Intro: upper-left —— */
-  .hero-intro {
-    position: relative;
-    z-index: 5;
-    max-width: min(28rem, 42vw);
-    padding-top: 0.25rem;
-    animation: hero-fade 0.9s ease 0.05s both;
-  }
-
-  .hero-label {
-    margin: 0 0 0.85rem;
-    font-family: "Outfit", system-ui, sans-serif;
-    font-size: clamp(0.72rem, 1.05vw, 0.85rem);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #acf038;
-  }
-
-  .hero-support {
-    margin: 0 0 1.35rem;
-    font-family: "Outfit", system-ui, sans-serif;
-    font-size: clamp(0.82rem, 1.15vw, 0.98rem);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    line-height: 1.45;
-    text-transform: uppercase;
-    color: rgba(244, 244, 240, 0.82);
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem 0.85rem;
-  }
-
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.4rem;
-    padding: 0.5rem 1.1rem;
-    font-family: "Outfit", system-ui, sans-serif;
-    font-size: 0.85rem;
-    font-weight: 560;
-    letter-spacing: 0.02em;
-    text-decoration: none;
-    color: #f4f4f0;
-    background: transparent;
-    border: 1px solid rgba(244, 244, 240, 0.28);
-    border-radius: 0;
-    transition: border-color 0.2s ease, background 0.2s ease;
-  }
-
-  .btn-ghost:hover,
-  .btn-ghost:focus-visible {
-    border-color: #acf038;
-    background: rgba(172, 240, 56, 0.06);
-  }
-
-  /* —— Name: LOWER-LEFT — shoulder overlap only, never face —— */
-  .hero-name {
-    position: absolute;
-    z-index: 6;
-    left: clamp(1.15rem, 3.5vw, 3.25rem);
-    bottom: clamp(1.25rem, 4.5vh, 3rem);
-    margin: 0;
-    max-width: min(48vw, 28rem);
-    font-family: "Syne", system-ui, sans-serif;
-    font-weight: 800;
-    font-size: clamp(3.25rem, 9.5vw, 8.5rem);
-    line-height: 0.8;
-    letter-spacing: -0.05em;
-    text-transform: uppercase;
-    color: #f4f4f0;
-    pointer-events: none;
-    animation: hero-fade 0.9s ease 0.12s both;
-  }
-
-  .hero-name-line {
-    display: block;
-  }
-
-  /* —— Floating cards —— */
-  .hero-card {
-    position: absolute;
-    z-index: 8;
-    background: rgba(8, 8, 8, 0.72);
-    border: 1px solid rgba(244, 244, 240, 0.12);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #f4f4f0;
-    text-decoration: none;
-  }
-
-  .hero-card-disciplines {
-    top: clamp(6.5rem, 16vh, 10rem);
-    right: clamp(1.5rem, 6vw, 5rem);
-    width: min(11.5rem, 18vw);
-    padding: 0.9rem 1rem;
-    animation: hero-fade 0.9s ease 0.35s both;
-  }
-
-  .hero-card-kicker {
-    margin: 0 0 0.55rem;
-    font-family: "Outfit", system-ui, sans-serif;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #acf038;
-  }
-
-  .hero-card-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-family: "Outfit", system-ui, sans-serif;
-    font-size: 0.8rem;
-    font-weight: 450;
-    line-height: 1.55;
-    color: rgba(244, 244, 240, 0.88);
-  }
-
-  .hero-card-profile {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    right: clamp(2rem, 8vw, 6.5rem);
-    bottom: clamp(5rem, 14vh, 9rem);
-    width: min(14rem, 22vw);
-    padding: 0.85rem 1rem;
-    transition: border-color 0.2s ease, background 0.2s ease;
-    animation: hero-fade 0.9s ease 0.45s both;
-  }
-
-  .hero-card-profile:hover,
-  .hero-card-profile:focus-visible {
-    border-color: rgba(172, 240, 56, 0.45);
-    background: rgba(12, 12, 12, 0.85);
-  }
-
-  .hero-card-profile-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    min-width: 0;
-  }
-
-  .hero-card-profile-name {
-    font-family: "Syne", system-ui, sans-serif;
-    font-size: 0.92rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .hero-card-profile-role {
-    font-family: "Outfit", system-ui, sans-serif;
-    font-size: 0.72rem;
-    font-weight: 450;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: rgba(244, 244, 240, 0.62);
-  }
-
-  .hero-card-arrow {
-    flex-shrink: 0;
-    font-size: 1.1rem;
-    color: #acf038;
-    transition: transform 0.2s ease;
-  }
-
-  .hero-card-profile:hover .hero-card-arrow,
-  .hero-card-profile:focus-visible .hero-card-arrow {
-    transform: translateX(3px);
-  }
-
-  @keyframes hero-fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes hero-rise {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 1.25rem, 0);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  /* —— Mobile —— */
-  @media (max-width: 899px) {
-    .hero-stage {
-      display: flex;
-      flex-direction: column;
-      padding: clamp(4.5rem, 11vw, 5.25rem) clamp(1rem, 4vw, 1.35rem) 1.15rem;
-      gap: 0;
-    }
-
-    .hero-intro {
-      order: 1;
-      max-width: none;
-      z-index: 5;
-      padding-top: 0;
-    }
-
-    .hero-support {
-      max-width: 22rem;
-      margin-bottom: 1rem;
-    }
-
-    /* Name fully above portrait — clear gap, no letters behind hair */
-    .hero-name {
-      order: 2;
-      position: relative;
-      left: auto;
-      bottom: auto;
-      z-index: 5;
-      max-width: 100%;
-      margin: 0.55rem 0 0;
-      padding-bottom: 0;
-      font-size: clamp(2.05rem, 11vw, 3.4rem);
-      letter-spacing: -0.045em;
-    }
-
-    .hero-portrait-wrap {
-      order: 3;
-      position: relative;
-      inset: auto;
-      z-index: 2;
-      width: 100%;
-      height: auto;
-      /* Large clear gap under MONTES — face/hair fully clear */
-      margin: 2rem auto 0;
-      justify-content: center;
-    }
-
-    .hero-portrait-wrap::after {
-      background: linear-gradient(
-        to right,
-        #050505 0%,
-        rgba(5, 5, 5, 0.7) 8%,
-        transparent 22%
-      );
-    }
-
-    .hero-portrait {
-      height: min(44svh, 44dvh, 24rem);
-      width: auto;
-      max-width: min(84vw, 21rem);
-      margin-inline: auto;
-      object-position: center 18%;
-      -webkit-mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        #000 18%,
-        #000 84%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        #000 18%,
-        #000 84%,
-        transparent 100%
-      );
-    }
-
-    /* Cards fill empty space under portrait */
-    .hero-card-disciplines,
-    .hero-card-profile {
-      position: relative;
-      inset: auto;
-      order: 4;
-      width: 100%;
-      max-width: none;
-      top: auto;
-      right: auto;
-      bottom: auto;
-      margin-top: 0.75rem;
-    }
-
-    .hero-card-profile {
-      order: 5;
-      margin-top: 0.55rem;
-      width: 100%;
-    }
-
-    .hero-watermark {
-      top: 48%;
-      font-size: clamp(4rem, 24vw, 8rem);
-    }
-
-    .hero-actions {
-      display: none; /* CTAs secondary — profile card handles contact on mobile */
-    }
-  }
-
-  @media (max-width: 420px) {
-    .hero-name {
-      font-size: clamp(1.9rem, 10.5vw, 2.9rem);
-    }
-
-    .hero-portrait-wrap {
-      margin-top: 1.65rem;
-    }
-
-    .hero-portrait {
-      height: min(40svh, 21rem);
-    }
-  }
-
-  @media (min-width: 900px) and (max-width: 1100px) {
-    .hero-portrait-wrap {
-      width: min(54vw, 38rem);
-    }
-
-    .hero-name {
-      max-width: min(44vw, 24rem);
-      font-size: clamp(3rem, 8vw, 6.5rem);
-    }
-
-    .hero-card-disciplines {
-      width: min(10.5rem, 20vw);
-    }
-
-    .hero-card-profile {
-      width: min(13rem, 24vw);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-portrait,
-    .hero-intro,
-    .hero-name,
-    .hero-card-disciplines,
-    .hero-card-profile {
-      animation: none;
-    }
-  }
-</style>
