@@ -383,7 +383,7 @@ const t = useTranslations(lang);
       margin-bottom: 1rem;
     }
 
-    /* Name above portrait — ZERO overlap with face */
+    /* Name above portrait — ZERO text over face */
     .hero-name {
       order: 2;
       position: relative;
@@ -391,8 +391,8 @@ const t = useTranslations(lang);
       bottom: auto;
       z-index: 5;
       max-width: 100%;
-      margin: 0.85rem 0 0;
-      font-size: clamp(2.35rem, 12.5vw, 4rem);
+      margin: 0.75rem 0 0.15rem;
+      font-size: clamp(2.2rem, 11.8vw, 3.75rem);
       letter-spacing: -0.045em;
     }
 
@@ -403,22 +403,23 @@ const t = useTranslations(lang);
       z-index: 2;
       width: 100%;
       height: auto;
-      margin: 0.35rem auto 0;
+      /* Clear gap so hair never meets MONTES */
+      margin: 0.85rem auto 0;
       justify-content: center;
     }
 
     .hero-portrait {
-      height: min(52svh, 52dvh, 30rem);
+      height: min(48svh, 48dvh, 28rem);
       width: auto;
-      max-width: min(92vw, 26rem);
+      max-width: min(88vw, 24rem);
       margin-inline: auto;
-      object-position: center 8%;
+      object-position: center 12%;
       -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
-        linear-gradient(to top, transparent 0%, #000 18%, #000 100%);
+        linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%),
+        linear-gradient(to top, transparent 0%, #000 20%, #000 100%);
       mask-image:
-        linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
-        linear-gradient(to top, transparent 0%, #000 18%, #000 100%);
+        linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%),
+        linear-gradient(to top, transparent 0%, #000 20%, #000 100%);
     }
 
     /* Cards fill empty space under portrait */
@@ -453,11 +454,15 @@ const t = useTranslations(lang);
 
   @media (max-width: 420px) {
     .hero-name {
-      font-size: clamp(2.1rem, 11.5vw, 3.25rem);
+      font-size: clamp(2rem, 11vw, 3.1rem);
+    }
+
+    .hero-portrait-wrap {
+      margin-top: 0.7rem;
     }
 
     .hero-portrait {
-      height: min(46svh, 26rem);
+      height: min(44svh, 24rem);
     }
   }
 
