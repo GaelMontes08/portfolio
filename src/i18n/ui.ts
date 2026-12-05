@@ -24,7 +24,7 @@ export const ui = {
     'hero.label': 'Independent Digital Creative',
     'hero.headline': 'Digital Creative | Marketing, Design & Web Development',
     'hero.support':
-      'I design, build and create digital experiences that make an impact.',
+      'I DESIGN, BUILD AND CREATE DIGITAL EXPERIENCES THAT MAKE AN IMPACT.',
     'hero.cta': 'View selected work',
     'hero.ctaSecondary': 'Get in touch',
     'hero.bgType': 'Creative',
@@ -34,7 +34,7 @@ export const ui = {
     'hero.discWeb': 'Web Development',
     'hero.role': 'Digital Creative',
     'hero.tagline':
-      'I design, build and create digital experiences that make an impact.',
+      'I DESIGN, BUILD AND CREATE DIGITAL EXPERIENCES THAT MAKE AN IMPACT.',
     'hero.ctaWork': 'View selected work',
     'hero.ctaContact': 'Get in touch',
     'hero.profileCta': 'Let’s talk',
@@ -109,7 +109,7 @@ export const ui = {
     'hero.label': 'Creativo digital independiente',
     'hero.headline': 'Creativo digital | Marketing, diseño y desarrollo web',
     'hero.support':
-      'Diseño, construyo y creo experiencias digitales que generan impacto.',
+      'DISEÑO, CONSTRUYO Y CREO EXPERIENCIAS DIGITALES QUE GENERAN IMPACTO.',
     'hero.cta': 'Ver trabajo seleccionado',
     'hero.ctaSecondary': 'Escribirme',
     'hero.bgType': 'Creativo',
@@ -119,7 +119,7 @@ export const ui = {
     'hero.discWeb': 'Desarrollo web',
     'hero.role': 'Creativo digital',
     'hero.tagline':
-      'Diseño, construyo y creo experiencias digitales que generan impacto.',
+      'DISEÑO, CONSTRUYO Y CREO EXPERIENCIAS DIGITALES QUE GENERAN IMPACTO.',
     'hero.ctaWork': 'Ver trabajo seleccionado',
     'hero.ctaContact': 'Escribirme',
     'hero.profileCta': 'Hablemos',
