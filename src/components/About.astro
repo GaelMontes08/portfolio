@@ -1,6 +1,14 @@
 ---
 import type { Lang } from '@/i18n/ui';
 import { useTranslations } from '@/i18n/utils';
+import PaperSheet from '@/components/about/PaperSheet.astro';
+import Polaroid from '@/components/about/Polaroid.astro';
+import StickyNote from '@/components/about/StickyNote.astro';
+import Clip from '@/components/about/Clip.astro';
+import Stamp from '@/components/about/Stamp.astro';
+import RoundSticker from '@/components/about/RoundSticker.astro';
+import PlusSticker from '@/components/about/PlusSticker.astro';
+import Annotation from '@/components/about/Annotation.astro';
 
 interface Props {
   lang: Lang;
@@ -8,30 +16,566 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+// [monogram tile, label]. Tiles are simple monograms, not brand logos.
+const skillGroups = [
+  {
+    label: t('about.skillsDesign'),
+    items: [
+      ['Ps', 'Adobe Photoshop'],
+      ['Ai', 'Adobe Illustrator'],
+      ['Fg', 'Figma'],
+    ],
+  },
+  {
+    label: t('about.skillsAudiovisual'),
+    items: [
+      ['Pr', 'Adobe Premiere Pro'],
+      ['Ae', 'After Effects'],
+      ['Cc', 'CapCut'],
+    ],
+  },
+  {
+    label: t('about.skillsMarketing'),
+    items: [
+      ['Ma', 'Meta Ads'],
+      ['Se', 'SEO'],
+      ['Sm', t('about.skillSocial')],
+      ['Cs', t('about.skillContent')],
+    ],
+  },
+  {
+    label: t('about.skillsDev'),
+    items: [
+      ['</>', 'HTML / CSS / JavaScript'],
+      ['Re', 'React'],
+      ['Nx', 'Next.js'],
+      ['As', 'Astro'],
+      ['Wp', 'WordPress'],
+    ],
+  },
+];
+
+const details = [
+  t('about.detailBased'),
+  t('about.detailSelfTaught'),
+  t('about.detailStudy'),
+  t('about.detailInterests'),
+];
+
+const email = 'gaelmontesluna@gmail.com';
 ---
 
-<section id="about" class="relative scroll-mt-24 border-t border-white/5 py-24 md:py-32">
-  <div class="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:px-8">
-    <div>
-      <h2 class="font-display text-4xl font-bold tracking-[-0.03em] text-foam md:text-5xl">
-        {t('about.heading')}
-      </h2>
-      <p class="mt-4 text-sm uppercase tracking-[0.18em] text-lime">
-        {t('about.location')}
-      </p>
-    </div>
-    <div>
-      <p class="max-w-[58ch] text-lg leading-relaxed text-foam-dim md:text-xl">
-        {t('about.body')}
-      </p>
-      <img
-        src="/portrait/gael-portrait-2.webp"
-        alt=""
-        width="700"
-        height="560"
-        class="mt-10 hidden max-h-72 w-full object-cover object-[center_15%] opacity-90 md:block"
-        loading="lazy"
-      />
+<section id="about" class="about relative scroll-mt-24 border-t border-white/5 py-20 md:py-28" data-about>
+  <div class="mx-auto max-w-[78rem] px-4 md:px-8">
+    <h2 class="font-display text-4xl font-bold tracking-[-0.03em] text-foam md:text-5xl">
+      {t('about.heading')}
+    </h2>
+
+    <div class="about-board" data-about-board>
+      <!-- small registration crosses on the board -->
+      <span class="cross" style="left:2%;top:2.4%" aria-hidden="true"></span>
+      <span class="cross" style="right:2%;top:2.4%" aria-hidden="true"></span>
+      <span class="cross" style="left:2%;bottom:2.4%" aria-hidden="true"></span>
+      <span class="cross" style="right:2%;bottom:2.4%" aria-hidden="true"></span>
+
+      <!-- Notebook page: title + intro -->
+      <div class="piece p-notebook" style="--d:0s">
+        <PaperSheet rings lined edge="clean" rotate="-1.6deg" hoverTurn="0.7deg" class="notebook">
+          <div class="nb-inner">
+            <h3 class="nb-title">
+              <span>{t('about.title').split(' ')[0]}</span>
+              <span class="nb-name">{t('about.title').split(' ').slice(1).join(' ')}</span>
+            </h3>
+            <p class="nb-intro">{t('about.intro')}</p>
+          </div>
+        </PaperSheet>
+        <div class="tape-label" aria-hidden="true">{t('about.process')}</div>
+      </div>
+
+      <!-- Lime note: subtitle -->
+      <div class="piece p-subtitle" style="--d:0.35s">
+        <PaperSheet tone="lime" edge="b" rotate="3.2deg" hoverTurn="3deg" class="subtitle">
+          <p class="sub-text">{t('about.subtitle')}</p>
+        </PaperSheet>
+      </div>
+
+      <!-- Polaroid -->
+      <div class="piece p-polaroid" style="--d:0.2s">
+        <Polaroid
+          src="/portrait/gael-portrait-1.webp"
+          alt={t('about.photoAlt')}
+          label={t('about.photoLabel')}
+          caption={t('about.photoCaption')}
+          rotate="4deg"
+          position="57% 28%"
+        />
+      </div>
+
+      <div class="piece p-round" style="--d:0.55s">
+        <RoundSticker text={t('about.learning')} rotate="-10deg" size="8.6rem" id={`ring-${lang}`} />
+      </div>
+
+      <div class="piece p-annot" style="--d:0.7s">
+        <Annotation arrow="up" rotate="-5deg">{t('about.thatsMe')}</Annotation>
+      </div>
+
+      <!-- Skills sheet -->
+      <div class="piece p-skills" style="--d:0.4s">
+        <PaperSheet rings edge="clean" rotate="1.5deg" hoverTurn="-0.8deg" class="skills">
+          <div class="sk-inner">
+            <header class="sk-head">
+              <h3>{t('about.skillsTitle')}</h3>
+              <span class="sk-note" aria-hidden="true">{t('about.toolsNote')}</span>
+            </header>
+            {
+              skillGroups.map((g, i) => (
+                <div class="sk-group">
+                  <h4>
+                    <span class="sk-num">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="sk-label">{g.label}</span>
+                  </h4>
+                  <ul>
+                    {g.items.map(([mono, name]) => (
+                      <li>
+                        <span class:list={['tile', { 'is-code': mono === '</>' }]} aria-hidden="true">
+                          {mono}
+                        </span>
+                        <span class="sk-name">{name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </PaperSheet>
+      </div>
+
+      <!-- Details card -->
+      <div class="piece p-details" style="--d:0.5s">
+        <PaperSheet edge="a" rotate="-2.2deg" hoverTurn="-0.8deg" class="details">
+          <Clip type="paper" rotate="14deg" class="clip-details" />
+          <div class="dt-inner">
+            <h3 class="card-title">{t('about.detailsTitle')}</h3>
+            <ul>
+              {
+                details.map((d) => (
+                  <li>
+                    <span class="plus" aria-hidden="true">+</span>
+                    <span>{d}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </PaperSheet>
+      </div>
+
+      <!-- Contact card -->
+      <div class="piece p-contact" style="--d:0.6s">
+        <PaperSheet edge="c" rotate="1.4deg" hoverTurn="0.8deg" class="contact">
+          <Clip type="binder" rotate="-4deg" class="clip-contact" />
+          <div class="ct-inner">
+            <div class="ct-head">
+              <h3 class="card-title">{t('about.contactTitle')}</h3>
+              <span class="ct-note" aria-hidden="true">{t('about.sayHi')}</span>
+            </div>
+            <ul>
+              <li>
+                <a href={`mailto:${email}`}>
+                  <span class="tile" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                  </span>
+                  <span class="ct-text">
+                    <span class="ct-key">{t('about.contactEmail')}</span>
+                    <span class="ct-val">{email}</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/gael-montes" target="_blank" rel="noopener noreferrer">
+                  <span class="tile" aria-hidden="true">in</span>
+                  <span class="ct-text">
+                    <span class="ct-key">LinkedIn</span>
+                    <span class="ct-val">linkedin.com/in/gael-montes</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/GaelMontes08" target="_blank" rel="noopener noreferrer">
+                  <span class="tile" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"></path></svg>
+                  </span>
+                  <span class="ct-text">
+                    <span class="ct-key">GitHub</span>
+                    <span class="ct-val">GaelMontes08</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </PaperSheet>
+      </div>
+
+      <!-- Sticky note -->
+      <div class="piece p-sticky" style="--d:0.75s">
+        <StickyNote rotate="-5deg">{t('about.curiosity')}</StickyNote>
+      </div>
+
+      <div class="piece p-stamp" style="--d:0.85s">
+        <Stamp rotate="-7deg">{t('about.est')}</Stamp>
+      </div>
+
+      <div class="piece p-plus" style="--d:0.95s">
+        <PlusSticker rotate="14deg" />
+      </div>
     </div>
   </div>
 </section>
+
+<style is:global>
+  /* Nothing here leaks: every rule is under .about */
+  .about {
+    --a-ink: #111315;
+    --a-paper: #f3f0e9;
+    --a-lime: #b7f36b;
+    --a-concrete: #858a8c;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+    --a-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0 0.08 0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --rk: 0.3;
+  }
+
+  .about .about-board {
+    position: relative;
+    margin-top: 2.25rem;
+    padding: 1.25rem 1rem 1.75rem;
+    border-radius: 10px;
+    border: 1px solid rgb(243 240 233 / 0.28);
+    outline: 1px solid rgb(243 240 233 / 0.12);
+    outline-offset: 7px;
+    background-color: #7c8184;
+    background-image:
+      radial-gradient(130% 95% at 50% 0%, rgb(255 255 255 / 0.1), transparent 55%),
+      radial-gradient(120% 100% at 50% 110%, rgb(0 0 0 / 0.38), transparent 60%),
+      radial-gradient(rgb(17 19 21 / 0.2) 1px, transparent 1.4px),
+      var(--a-grain);
+    background-size: auto, auto, 22px 22px, auto;
+    background-blend-mode: normal, normal, normal, multiply;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25), inset 0 12px 40px rgb(0 0 0 / 0.25), 0 30px 60px rgb(0 0 0 / 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    overflow: clip;
+  }
+  .about .cross {
+    position: absolute;
+    width: 0.9rem;
+    height: 0.9rem;
+    pointer-events: none;
+    opacity: 0.6;
+    background:
+      linear-gradient(var(--a-paper), var(--a-paper)) center / 100% 1.5px no-repeat,
+      linear-gradient(var(--a-paper), var(--a-paper)) center / 1.5px 100% no-repeat;
+  }
+
+  /* ---------- pieces ---------- */
+  .about .p-notebook, .about .p-subtitle, .about .p-skills, .about .p-contact { container-type: inline-size; }
+  .about .piece {
+    position: relative;
+    z-index: var(--z, 1);
+    max-width: 100%;
+  }
+
+  /* mobile reading order */
+  .about .p-polaroid { order: 1; --z: 3; width: min(17.5rem, 78%); margin: 0.6rem auto 0; }
+  .about .p-annot { order: 2; margin: -0.4rem 0 -1rem 8%; }
+  .about .p-notebook { order: 3; --z: 2; margin-top: 0.6rem; }
+  .about .p-subtitle { order: 4; --z: 4; width: min(18rem, 90%); margin: -3rem 0 0 auto; }
+  .about .p-sticky { order: 5; --z: 4; width: min(14rem, 70%); margin: 0.4rem auto 0 1rem; }
+  .about .p-details { order: 6; --z: 2; }
+  .about .p-skills { order: 7; --z: 2; margin-top: 0.4rem; }
+  .about .p-contact { order: 8; --z: 3; }
+  .about .p-round { order: 9; --z: 3; margin: -1rem 0 0 auto; width: 8.6rem; }
+  .about .p-stamp { order: 10; --z: 3; margin: 0 auto; }
+  .about .p-plus { display: none; }
+
+  /* ---------- notebook ---------- */
+  .about .nb-inner { padding: 2.9rem 1.5rem 2.1rem 2.2rem; }
+  .about .nb-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.3rem, 17cqi, 4.4rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    color: var(--a-ink);
+  }
+  .about .nb-title span { display: block; }
+  .about .nb-name {
+    display: inline-block !important;
+    padding: 0 0.12em;
+    margin-left: -0.06em;
+    background: linear-gradient(transparent 52%, var(--a-lime) 52% 92%, transparent 92%);
+  }
+  .about .nb-intro {
+    margin: 1.4rem 0 0;
+    max-width: 38ch;
+    font-size: 1.04rem;
+    line-height: 1.74rem;
+    color: #1d2023;
+  }
+  .about .tape-label {
+    position: absolute;
+    z-index: 5;
+    top: -0.55rem;
+    left: 1.4rem;
+    padding: 0.32rem 0.9rem;
+    transform: rotate(-4deg);
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--a-ink);
+    background: rgb(243 240 233 / 0.9);
+    border: 1px solid rgb(17 19 21 / 0.25);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.3);
+  }
+  .about .sub-text {
+    margin: 0;
+    padding: 1.35rem 1.4rem 1.3rem;
+    font-family: var(--font-display);
+    font-size: min(1.12rem, 5.6cqi);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--a-ink);
+  }
+
+  /* ---------- skills ---------- */
+  .about .sk-inner { padding: 2.6rem 1.5rem 1.7rem; }
+  .about .sk-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 2px solid var(--a-ink);
+  }
+  .about .sk-note { margin-left: auto; }
+  .about .sk-head h3, .about .card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .about .sk-head h3 { font-size: min(1.6rem, 8cqi); }
+  .about .sk-note, .about .ct-note {
+    font-family: var(--font-hand);
+    font-size: 1.45rem;
+    line-height: 1;
+    color: #3d4247;
+    transform: rotate(-4deg);
+  }
+  .about .sk-group { margin-top: 1rem; }
+  .about .sk-group h4 {
+    margin: 0 0 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #3d4247;
+  }
+  .about .sk-num {
+    padding: 0.12rem 0.38rem;
+    border-radius: 99px;
+    background: var(--a-lime);
+    color: var(--a-ink);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .about .sk-group ul { margin: 0; padding: 0; list-style: none; }
+  .about .sk-group li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.28rem 0;
+    border-bottom: 1px dashed rgb(17 19 21 / 0.2);
+    font-size: 0.93rem;
+    line-height: 1.25;
+    color: #16181a;
+  }
+  .about .sk-group li:last-child { border-bottom: 0; }
+  .about .tile {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 6px;
+    background: var(--a-ink);
+    color: var(--a-paper);
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .about .sk-group li:nth-child(3n + 2) .tile { background: var(--a-lime); color: var(--a-ink); box-shadow: inset 0 0 0 1.5px var(--a-ink); }
+  .about .sk-group li:nth-child(3n) .tile { background: var(--a-paper); color: var(--a-ink); box-shadow: inset 0 0 0 1.5px var(--a-ink); }
+  .about .tile.is-code { font-size: 0.64rem; letter-spacing: -0.1em; }
+
+  /* ---------- details + contact ---------- */
+  .about .dt-inner, .about .ct-inner { padding: 1.7rem 1.4rem 1.5rem; }
+  .about .card-title { font-size: 1.25rem; padding-bottom: 0.55rem; border-bottom: 2px solid var(--a-ink); }
+  .about .dt-inner ul { margin: 0.85rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+  .about .dt-inner li { display: flex; gap: 0.6rem; font-size: 0.95rem; line-height: 1.4; color: #16181a; }
+  .about .plus {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--a-lime);
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .about .clip-details { top: -1.6rem; right: 1.3rem; }
+  .about .clip-contact { top: -1.5rem; left: 50%; margin-left: -1.8rem; }
+  .about .ct-inner { padding-top: 2.1rem; }
+  .about .ct-head { display: flex; flex-wrap: wrap; gap: 0.1rem 0.75rem; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--a-ink); padding-bottom: 0.55rem; }
+  .about .ct-head .card-title { border: 0; padding: 0; }
+  .about .ct-inner ul { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+  .about .ct-inner li + li { border-top: 1px dashed rgb(17 19 21 / 0.22); }
+  .about .ct-inner a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.1rem;
+    padding: 0.35rem 0;
+    color: var(--a-ink);
+    text-decoration: none;
+  }
+  .about .ct-text { display: grid; min-width: 0; }
+  .about .ct-key { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #4a4f53; }
+  .about .ct-val {
+    font-size: clamp(0.8rem, 4.6cqi, 0.95rem);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    background: linear-gradient(var(--a-lime), var(--a-lime)) 0 100% / 0% 0.42em no-repeat;
+    transition: background-size 0.9s var(--ease);
+    width: fit-content;
+  }
+  .about .ct-inner a:hover .ct-val, .about .ct-inner a:focus-visible .ct-val { background-size: 100% 0.42em; }
+  .about .ct-inner a:focus-visible { outline: 2px solid var(--a-ink); outline-offset: 2px; border-radius: 4px; }
+  .about .ct-inner .tile { width: 2rem; height: 2rem; border-radius: 7px; }
+
+  /* ---------- tablet: tidy two-column desk ---------- */
+  @media (min-width: 720px) {
+    .about { --rk: 0.6; }
+    .about .about-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 2.8rem 2.2rem;
+      padding: 2.5rem 2rem 2.5rem;
+    }
+    .about .about-board { grid-template-rows: auto auto auto auto 1fr; }
+    .about .p-polaroid { grid-column: 1; grid-row: 1; width: min(19rem, 90%); margin: 0.6rem auto 0; }
+    .about .p-annot { grid-column: 1; grid-row: 1; align-self: end; justify-self: start; margin: 0 0 -3.2rem 0.6rem; z-index: 4; }
+    .about .p-notebook { grid-column: 2; grid-row: 1; margin: 0; }
+    .about .p-round { grid-column: 1; grid-row: 1; align-self: end; justify-self: end; margin: 0 0.4rem -2.6rem 0; z-index: 8; }
+    .about .p-subtitle { grid-column: 2; grid-row: 2; margin: -3.4rem 0 0 auto; width: min(17rem, 90%); }
+    .about .p-sticky { grid-column: 1; grid-row: 2; margin: 3.4rem auto 0 0.8rem; width: min(14rem, 80%); }
+    .about .p-skills { grid-column: 1; grid-row: 3 / span 3; margin: 0; }
+    .about .p-details { grid-column: 2; grid-row: 3; align-self: start; }
+    .about .p-contact { grid-column: 2; grid-row: 4; align-self: start; }
+    .about .p-stamp { grid-column: 2; grid-row: 5; justify-self: center; align-self: center; margin: 0; }
+    .about .p-plus { display: block; grid-column: 2; grid-row: 5; justify-self: end; align-self: end; margin: 0 0.5rem 0 0; width: 4.6rem; }
+  }
+
+  /* ---------- desktop: full collage ---------- */
+  @media (min-width: 1100px) {
+    .about { --rk: 1; }
+    .about .about-board {
+      display: block;
+      height: 66rem;
+      padding: 0;
+    }
+    .about .piece { position: absolute; margin: 0; }
+    .about .p-notebook { left: 3.2%; top: 4.5%; width: 44.5%; --z: 3; }
+    .about .p-subtitle { left: 26%; top: 49.5%; width: 25%; --z: 7; }
+    .about .p-polaroid { left: 46.2%; top: 4%; width: 25.5%; --z: 5; }
+    .about .p-round { left: 43.4%; top: 36.5%; width: 8.6rem; --z: 8; }
+    .about .p-annot { left: 56.5%; top: 43.5%; --z: 6; }
+    .about .p-skills { left: 71%; top: 2.6%; width: 27.2%; --z: 4; }
+    .about .p-details { left: 3.4%; top: 63.5%; width: 25%; --z: 2; }
+    .about .p-contact { left: 30.5%; top: 68%; width: 27%; --z: 3; }
+    .about .p-sticky { left: 57.6%; top: 56.5%; width: 12.8%; --z: 6; }
+    .about .p-stamp { left: 66%; top: 88%; --z: 6; }
+    .about .p-plus { display: block; left: 91.5%; top: 76%; --z: 7; }
+    .about .nb-inner { padding: 3.1rem 2.6rem 3rem 2.9rem; }
+  }
+  @media (min-width: 1500px) {
+    .about .about-board { height: 68rem; }
+  }
+
+  /* ---------- scroll entrance (armed by script only when motion is allowed) ---------- */
+  .about[data-motion='armed'] .piece {
+    opacity: 0;
+    translate: 0 2.4rem;
+    transition:
+      opacity 1.5s var(--ease) var(--d, 0s),
+      translate 1.8s var(--ease) var(--d, 0s);
+  }
+  .about[data-motion='armed'] .about-board.is-in .piece {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .about[data-motion='armed'] .p-polaroid img {
+    filter: grayscale(1) contrast(0.7) brightness(1.5) blur(4px);
+    transition: filter 2.6s var(--ease) calc(var(--d, 0s) + 0.5s), transform 2.4s var(--ease);
+  }
+  .about[data-motion='armed'] .about-board.is-in .p-polaroid img {
+    filter: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .about .piece, .about .piece * { transition: none !important; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-about]');
+  const board = root?.querySelector<HTMLElement>('[data-about-board]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (root && board && !calm && 'IntersectionObserver' in window) {
+    root.dataset.motion = 'armed';
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            board.classList.add('is-in');
+            io.disconnect();
+          }
+        }
+      },
+      { threshold: 0.12 },
+    );
+    io.observe(board);
+  }
+</script>

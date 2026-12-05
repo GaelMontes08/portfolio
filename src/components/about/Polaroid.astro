@@ -1,0 +1,117 @@
+---
+/** Polaroid-style print with a taped name label. Uses the real project photo. */
+interface Props {
+  src: string;
+  alt: string;
+  label: string;
+  caption?: string;
+  rotate?: string;
+  width?: number;
+  height?: number;
+  position?: string;
+  class?: string;
+}
+const {
+  src,
+  alt,
+  label,
+  caption,
+  rotate = '0deg',
+  width = 1402,
+  height = 1122,
+  position = '58% 30%',
+  class: className = '',
+} = Astro.props;
+---
+
+<figure class:list={['sc-polaroid', className]} style={`--r:${rotate}`}>
+  <div class="sc-print">
+    <div class="sc-photo">
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={`object-position:${position}`} />
+    </div>
+    {caption && <p class="sc-caption">{caption}</p>}
+  </div>
+  <div class="sc-tape" aria-hidden="true">{label}</div>
+  <slot />
+</figure>
+
+<style>
+  .sc-polaroid {
+    position: relative;
+    margin: 0;
+    transform: rotate(calc(var(--r, 0deg) * var(--rk, 1)));
+    transition: transform 1.2s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3)) drop-shadow(0 20px 22px rgb(0 0 0 / 0.34));
+  }
+  .sc-polaroid:hover {
+    transform: translateY(-6px) rotate(calc((var(--r, 0deg) - 1deg) * var(--rk, 1)));
+  }
+  .sc-print {
+    padding: 0.9rem 0.9rem 0;
+    background-color: #f8f6f0;
+    background-image: var(--a-grain), linear-gradient(180deg, #fff 0%, #f3f0e9 100%);
+    border-radius: 2px;
+  }
+  .sc-photo {
+    position: relative;
+    aspect-ratio: 4 / 4.55;
+    overflow: hidden;
+    background: #1b1d1f;
+    box-shadow: inset 0 0 0 1px rgb(17 19 21 / 0.4);
+  }
+  .sc-photo img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform 2.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+  .sc-polaroid:hover .sc-photo img {
+    transform: scale(1.03);
+  }
+  .sc-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.18) 0%, rgb(255 255 255 / 0) 34%),
+      radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.28) 100%);
+  }
+  .sc-caption {
+    margin: 0;
+    padding: 0.55rem 0 0.9rem;
+    text-align: center;
+    font-family: var(--font-hand);
+    font-size: 1.55rem;
+    line-height: 1.1;
+    color: var(--a-ink);
+  }
+  .sc-print:not(:has(.sc-caption)) {
+    padding-bottom: 3.6rem;
+  }
+  .sc-tape {
+    position: absolute;
+    z-index: 4;
+    top: -0.95rem;
+    left: 50%;
+    min-width: 62%;
+    padding: 0.42rem 1.1rem;
+    text-align: center;
+    transform: translateX(-50%) rotate(-2.4deg);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--a-ink);
+    background: linear-gradient(180deg, rgb(183 243 107 / 0.96), rgb(168 226 92 / 0.94));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    clip-path: polygon(0 8%, 3% 0, 6% 10%, 9% 0, 100% 0, 97% 50%, 100% 100%, 8% 100%, 5% 90%, 2% 100%, 0 92%, 2% 50%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-polaroid,
+    .sc-photo img {
+      transition: none;
+    }
+  }
+</style>

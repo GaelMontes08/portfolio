@@ -1,0 +1,50 @@
+---
+/** Handwritten note with a hand-drawn arrow. Decorative; the text is not essential. */
+interface Props {
+  arrow?: 'up' | 'down' | 'left' | 'curl';
+  rotate?: string;
+  class?: string;
+}
+const { arrow = 'curl', rotate = '0deg', class: className = '' } = Astro.props;
+---
+
+<p class:list={['sc-annot', `arrow-${arrow}`, className]} style={`--r:${rotate}`}>
+  <span class="txt"><slot /></span>
+  <svg viewBox="0 0 80 60" width="64" height="48" aria-hidden="true" focusable="false">
+    <path d="M6 8 C 30 4, 58 14, 62 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M50 38 L62 48 L68 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</p>
+
+<style>
+  .sc-annot {
+    margin: 0;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    transform: rotate(calc(var(--r, 0deg) * var(--rk, 1)));
+    font-family: var(--font-hand);
+    font-size: 1.7rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--a-paper);
+    pointer-events: none;
+  }
+  .sc-annot svg {
+    margin-left: 1.6rem;
+    opacity: 0.95;
+  }
+  .arrow-up {
+    flex-direction: column-reverse;
+  }
+  .arrow-up svg {
+    transform: scaleY(-1);
+  }
+  .arrow-down svg {
+    transform: scaleX(-1) rotate(-8deg);
+  }
+  .arrow-left svg {
+    transform: rotate(120deg);
+  }
+</style>
