@@ -1,0 +1,15 @@
+/* Loaded only from the About section. Self-hosted, latin + latin-ext, font-display: swap. */
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/caveat-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/caveat-600.woff2") format("woff2");
+}

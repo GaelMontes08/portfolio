@@ -47,9 +47,18 @@ const year = new Date().getFullYear();
     <div class="hero-photo-col relative z-10 flex min-h-0 min-w-0 items-end justify-center lg:min-h-0 lg:items-stretch lg:justify-end">
       <div class="hero-portrait-wrap relative h-full w-full max-w-[34rem] lg:max-w-none">
         <picture>
-          <source srcset="/portrait/gael-portrait-transparent.webp" type="image/webp" />
+          <source
+            type="image/avif"
+            srcset="/portrait/gael-portrait-transparent-480.avif 480w, /portrait/gael-portrait-transparent-768.avif 768w, /portrait/gael-portrait-transparent-1145.avif 1145w"
+            sizes="(min-width: 1024px) min(56vw, 48rem), 90vw"
+          />
+          <source
+            type="image/webp"
+            srcset="/portrait/gael-portrait-transparent-480.webp 480w, /portrait/gael-portrait-transparent-768.webp 768w, /portrait/gael-portrait-transparent-1145.webp 1145w"
+            sizes="(min-width: 1024px) min(56vw, 48rem), 90vw"
+          />
           <img
-            src="/portrait/gael-portrait-transparent.png"
+            src="/portrait/gael-portrait-transparent-1145.webp"
             alt={t('hero.brand')}
             width="1145"
             height="1374"
@@ -75,7 +84,7 @@ const year = new Date().getFullYear();
           class="hero-card hero-card-profile group absolute bottom-[18%] right-0 z-30 hidden w-[15.25rem] shrink-0 items-center gap-3 rounded-md border border-white/10 bg-ink/70 p-2.5 no-underline backdrop-blur-md transition-colors hover:border-lime/50 lg:bottom-[22%] lg:right-4 lg:flex"
         >
           <img
-            src="/portrait/gael-portrait-transparent.webp"
+            src="/portrait/gael-portrait-transparent-480.webp"
             alt=""
             width="44"
             height="44"
@@ -112,7 +121,7 @@ const year = new Date().getFullYear();
       class="group flex items-center gap-3 rounded-md border border-white/10 bg-ink/70 p-2.5 no-underline backdrop-blur-md"
     >
       <img
-        src="/portrait/gael-portrait-transparent.webp"
+        src="/portrait/gael-portrait-transparent-480.webp"
         alt=""
         width="44"
         height="44"

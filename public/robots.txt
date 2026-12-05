@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-blue-iota-48.vercel.app/sitemap-index.xml

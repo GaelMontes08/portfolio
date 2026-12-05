@@ -67,6 +67,8 @@ const email = 'gaelmontesluna@gmail.com';
 ---
 
 <section id="about" class="about relative scroll-mt-24 border-t border-white/5 py-20 md:py-28" data-about>
+  <!-- Body-placed so Caveat does not block the hero / LCP. font-display: swap. -->
+  <link rel="stylesheet" href="/fonts/caveat.css" />
   <div class="mx-auto max-w-[78rem] px-4 md:px-8">
     <h2 class="font-display text-4xl font-bold tracking-[-0.03em] text-foam md:text-5xl">
       {t('about.heading')}
@@ -103,7 +105,12 @@ const email = 'gaelmontesluna@gmail.com';
       <!-- Polaroid -->
       <div class="piece p-polaroid" style="--d:0.2s">
         <Polaroid
-          src="/portrait/gael-portrait-1.webp"
+          src="/portrait/gael-portrait-1-1145.webp"
+          srcset="/portrait/gael-portrait-1-480.webp 480w, /portrait/gael-portrait-1-768.webp 768w, /portrait/gael-portrait-1-1145.webp 1145w"
+          avifSrcset="/portrait/gael-portrait-1-480.avif 480w, /portrait/gael-portrait-1-768.avif 768w, /portrait/gael-portrait-1-1145.avif 1145w"
+          sizes="(min-width: 1100px) 25vw, (min-width: 720px) 40vw, 78vw"
+          width={1145}
+          height={916}
           alt={t('about.photoAlt')}
           label={t('about.photoLabel')}
           caption={t('about.photoCaption')}
@@ -546,13 +553,6 @@ const email = 'gaelmontesluna@gmail.com';
   .about[data-motion='armed'] .about-board.is-in .piece {
     opacity: 1;
     translate: 0 0;
-  }
-  .about[data-motion='armed'] .p-polaroid img {
-    filter: grayscale(1) contrast(0.7) brightness(1.5) blur(4px);
-    transition: filter 2.6s var(--ease) calc(var(--d, 0s) + 0.5s), transform 2.4s var(--ease);
-  }
-  .about[data-motion='armed'] .about-board.is-in .p-polaroid img {
-    filter: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .about .piece, .about .piece * { transition: none !important; }

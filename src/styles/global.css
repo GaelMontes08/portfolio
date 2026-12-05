@@ -1,5 +1,56 @@
 @import "tailwindcss";
 
+/* Self-hosted, subsetted (latin + latin-ext) woff2. Caveat is loaded from About only. */
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/syne-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/syne-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/syne-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/outfit-300.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/outfit-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/outfit-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/outfit-600.woff2") format("woff2");
+}
+
 @theme {
   --color-ink: #000000;
   --color-ink-soft: #0a0a0a;
@@ -104,22 +155,28 @@
   from {
     opacity: 0;
     transform: translateY(1.25rem);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
+  }
+}
+
+/* LCP candidates stay at their final opacity; only the slide moves. */
+@keyframes slide-up {
+  from {
+    transform: translateY(1.25rem);
+  }
+  to {
+    transform: translateY(0);
   }
 }
 
 @keyframes portrait-in {
   from {
-    opacity: 0;
     transform: scale(1.06);
   }
   to {
-    opacity: 1;
     transform: scale(1);
   }
 }
@@ -155,7 +212,7 @@
 }
 
 .hero-rise-delay-2 {
-  animation: rise 1.7s var(--ease-hero) 0.4s both;
+  animation: slide-up 1.7s var(--ease-hero) 0.4s both;
 }
 
 .motion-portrait {
@@ -355,24 +412,18 @@
 
 @keyframes portrait-rise {
   from {
-    opacity: 0;
     transform: translateY(2.5rem);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
 @keyframes type-reveal {
   from {
-    opacity: 0;
-    letter-spacing: -0.02em;
     transform: translateY(0.75rem);
   }
   to {
-    opacity: 1;
-    letter-spacing: -0.06em;
     transform: translateY(0);
   }
 }

@@ -9,10 +9,15 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  site: 'https://gaelmontes.com',
+  // Use the live Vercel URL until gaelmontes.com is bought and connected.
+  site: 'https://portfolio-blue-iota-48.vercel.app',
   output: 'static',
   adapter: vercel(),
   trailingSlash: 'ignore',
+  build: {
+    // Single small stylesheet: inlining removes a render-blocking request.
+    inlineStylesheets: 'always',
+  },
   integrations: [
     sitemap({
       i18n: {

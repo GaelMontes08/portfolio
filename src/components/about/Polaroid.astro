@@ -10,6 +10,9 @@ interface Props {
   height?: number;
   position?: string;
   class?: string;
+  srcset?: string;
+  avifSrcset?: string;
+  sizes?: string;
 }
 const {
   src,
@@ -21,13 +24,20 @@ const {
   height = 1122,
   position = '58% 30%',
   class: className = '',
+  srcset,
+  avifSrcset,
+  sizes,
 } = Astro.props;
 ---
 
 <figure class:list={['sc-polaroid', className]} style={`--r:${rotate}`}>
   <div class="sc-print">
     <div class="sc-photo">
-      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={`object-position:${position}`} />
+      <picture>
+        {avifSrcset && <source type="image/avif" srcset={avifSrcset} sizes={sizes} />}
+        {srcset && <source type="image/webp" srcset={srcset} sizes={sizes} />}
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={`object-position:${position}`} />
+      </picture>
     </div>
     {caption && <p class="sc-caption">{caption}</p>}
   </div>
