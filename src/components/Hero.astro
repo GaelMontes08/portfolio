@@ -24,8 +24,8 @@ const year = new Date().getFullYear();
     {t('hero.bgType')}
   </p>
 
-  <div class="relative z-10 mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-6xl grid-cols-1 items-end px-5 pb-10 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:pb-0 lg:max-w-7xl">
-    <div class="relative z-20 flex min-w-0 flex-col justify-between gap-10 py-8 md:py-14 lg:py-16">
+  <div class="hero-stage relative z-10 mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-6xl grid-cols-1 items-end px-5 pb-10 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:pb-0 lg:max-w-7xl">
+    <div class="hero-copy-col relative z-20 flex min-w-0 flex-col justify-between gap-10 py-8 md:py-14 lg:py-16">
       <div class="max-w-xl">
         <p class="hero-rise text-[11px] font-semibold uppercase tracking-[0.22em] text-lime">
           {t('hero.label')}
@@ -44,7 +44,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="relative z-10 flex min-h-0 min-w-0 items-end justify-center lg:min-h-0 lg:items-stretch lg:justify-end">
+    <div class="hero-photo-col relative z-10 flex min-h-0 min-w-0 items-end justify-center lg:min-h-0 lg:items-stretch lg:justify-end">
       <div class="hero-portrait-wrap relative h-full w-full max-w-[34rem] lg:max-w-none">
         <picture>
           <source srcset="/portrait/gael-portrait-transparent.webp" type="image/webp" />
@@ -101,7 +101,7 @@ const year = new Date().getFullYear();
   </div>
 
   <!-- Mobile: cards restacked under portrait (never over face) -->
-  <div class="relative z-20 mx-auto flex max-w-6xl flex-col gap-3 px-5 pb-10 lg:hidden">
+  <div class="hero-mobile-cards relative z-20 mx-auto flex max-w-6xl flex-col gap-3 px-5 pb-10 lg:hidden">
     <div class="flex gap-2 overflow-x-auto pb-1">
       <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discMarketing')}</span>
       <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discDesign')}</span>
