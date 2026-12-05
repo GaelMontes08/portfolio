@@ -1,6 +1,6 @@
 ---
-import type { Lang } from '@/i18n/ui';
-import { sectionHref, useTranslations } from '@/i18n/utils';
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -8,128 +8,357 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const year = new Date().getFullYear();
 ---
 
-<section id="top" class="hero relative isolate min-h-[100svh] overflow-hidden pt-[4.5rem]">
-  <div class="hero-bg absolute inset-0" aria-hidden="true">
-    <div class="hero-grid absolute inset-0"></div>
-    <div class="hero-glow absolute inset-0"></div>
+<section class="hero" id="top" aria-label={t("nav.home")}>
+  <div class="hero-bg" aria-hidden="true">
+    <span class="hero-watermark">CREATIVE</span>
   </div>
 
-  <p
-    class="hero-bg-type pointer-events-none absolute left-1/2 top-[12%] z-0 -translate-x-1/2 select-none font-display text-[18vw] font-extrabold uppercase leading-none tracking-[-0.06em] text-foam/[0.045] md:left-[42%] md:top-[8%] md:text-[14vw] lg:text-[12rem]"
-    aria-hidden="true"
-  >
-    {t('hero.bgType')}
-  </p>
-
-  <div class="relative z-10 mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-6xl grid-cols-1 items-end px-5 pb-10 md:grid-cols-[1.05fr_0.95fr] md:items-stretch md:px-8 md:pb-0 lg:max-w-7xl">
-    <div class="relative z-20 flex flex-col justify-between gap-10 py-8 md:py-14 lg:py-16">
-      <div class="max-w-xl">
-        <p class="hero-rise text-[11px] font-semibold uppercase tracking-[0.22em] text-lime">
-          {t('hero.label')}
-        </p>
-        <p class="hero-rise-delay mt-5 max-w-[22ch] font-display text-2xl font-bold uppercase leading-[1.15] tracking-[-0.02em] text-foam text-balance sm:text-3xl md:max-w-[18ch] md:text-[2.15rem] lg:text-4xl">
-          {t('hero.support')}
-        </p>
-      </div>
-
-      <div class="hero-rise-delay-2 relative z-20 pb-2 md:pb-10">
-        <p class="mb-3 text-[11px] tracking-[0.18em] text-foam-dim">©{year}</p>
-        <h1 class="font-display text-[14vw] font-extrabold uppercase leading-[0.88] tracking-[-0.05em] text-foam sm:text-[4.5rem] md:text-[5.5rem] lg:text-[6.75rem]">
-          <span class="block">Gael</span>
-          <span class="block md:-mt-1">Montes</span>
-        </h1>
-      </div>
-    </div>
-
-    <div class="relative z-10 flex min-h-[52vh] items-end justify-center md:min-h-0 md:items-stretch md:justify-end">
-      <div class="hero-portrait-wrap relative h-full w-full max-w-[34rem] md:max-w-none">
-        <picture>
-          <source srcset="/portrait/gael-portrait-transparent.webp" type="image/webp" />
-          <img
-            src="/portrait/gael-portrait-transparent.png"
-            alt={t('hero.brand')}
-            width="1145"
-            height="1374"
-            class="hero-portrait relative z-10 mx-auto h-[min(72vh,40rem)] w-auto object-contain object-bottom md:absolute md:inset-x-0 md:bottom-0 md:mx-auto md:h-[min(88vh,52rem)] md:max-w-[115%]"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </picture>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-ink via-ink/70 to-transparent md:h-36" aria-hidden="true"></div>
-
-        <aside
-          class="hero-card hero-card-disciplines absolute left-0 top-[12%] z-30 hidden w-[11.5rem] rounded-md border border-white/10 bg-ink/55 p-3 backdrop-blur-md sm:left-[-0.5rem] md:left-[-1.5rem] md:top-[18%] md:block lg:left-0"
-        >
-          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-lime">{t('hero.disciplinesTitle')}</p>
-          <ul class="mt-2 space-y-1.5 text-[12px] leading-snug text-foam">
-            <li>{t('hero.discMarketing')}</li>
-            <li>{t('hero.discDesign')}</li>
-            <li>{t('hero.discWeb')}</li>
-          </ul>
-        </aside>
-
-        <a
-          href={sectionHref(lang, 'contact')}
-          class="hero-card hero-card-profile group absolute bottom-[18%] right-0 z-30 hidden max-w-[15rem] items-center gap-3 rounded-md border border-white/10 bg-ink/70 p-2.5 no-underline backdrop-blur-md transition-colors hover:border-lime/50 md:bottom-[22%] md:right-0 md:flex lg:right-4"
-        >
-          <img
-            src="/portrait/gael-portrait-transparent.webp"
-            alt=""
-            width="44"
-            height="44"
-            class="h-11 w-11 rounded-full object-cover object-top ring-1 ring-white/15"
-            loading="lazy"
-          />
-          <span class="min-w-0 flex-1">
-            <span class="block truncate text-sm font-semibold text-foam">{t('hero.brand')}</span>
-            <span class="block truncate text-[11px] text-foam-dim">{t('hero.role')}</span>
-          </span>
-          <span
-            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-lime text-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-              <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-          </span>
-          <span class="sr-only">{t('hero.profileCta')}</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobile: cards restacked under portrait (never over face) -->
-  <div class="relative z-20 mx-auto flex max-w-6xl flex-col gap-3 px-5 pb-10 md:hidden">
-    <div class="flex gap-2 overflow-x-auto pb-1">
-      <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discMarketing')}</span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discDesign')}</span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-[11px] text-foam backdrop-blur-sm">{t('hero.discWeb')}</span>
-    </div>
-    <a
-      href={sectionHref(lang, 'contact')}
-      class="group flex items-center gap-3 rounded-md border border-white/10 bg-ink/70 p-2.5 no-underline backdrop-blur-md"
-    >
+  <div class="hero-stage">
+    <div class="hero-portrait-wrap">
       <img
+        class="hero-portrait"
         src="/portrait/gael-portrait-transparent.webp"
-        alt=""
-        width="44"
-        height="44"
-        class="h-11 w-11 rounded-full object-cover object-top ring-1 ring-white/15"
-        loading="lazy"
+        alt={lang === "es" ? "Retrato de Gael Montes" : "Portrait of Gael Montes"}
+        width="1145"
+        height="1374"
+        decoding="async"
+        fetchpriority="high"
       />
-      <span class="min-w-0 flex-1">
-        <span class="block truncate text-sm font-semibold text-foam">{t('hero.brand')}</span>
-        <span class="block truncate text-[11px] text-foam-dim">{t('hero.role')}</span>
-      </span>
-      <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-lime text-ink" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-          <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-        </svg>
-      </span>
-      <span class="sr-only">{t('hero.profileCta')}</span>
-    </a>
+    </div>
+
+    <h1 class="hero-name">
+      <span class="hero-name-line">GAEL</span>
+      <span class="hero-name-line">MONTES</span>
+    </h1>
+
+    <div class="hero-copy">
+      <p class="hero-role">{t("hero.role")}</p>
+      <p class="hero-tagline">{t("hero.tagline")}</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#work">{t("hero.ctaWork")}</a>
+        <a class="btn-ghost" href="#contact">{t("hero.ctaContact")}</a>
+      </div>
+    </div>
   </div>
 </section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: #0a0a0a;
+    color: #f4f4f0;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 72% 48%, rgba(172, 240, 56, 0.07), transparent 62%),
+      radial-gradient(ellipse 50% 40% at 18% 70%, rgba(255, 255, 255, 0.03), transparent 55%),
+      #0a0a0a;
+  }
+
+  .hero-watermark {
+    position: absolute;
+    left: -0.08em;
+    top: 42%;
+    transform: translateY(-50%);
+    font-family: "Syne", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(5.5rem, 22vw, 18rem);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: rgba(244, 244, 240, 0.045);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .hero-stage {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    min-height: 100svh;
+    min-height: 100dvh;
+    width: min(100%, 92rem);
+    margin-inline: auto;
+    padding: clamp(5.5rem, 10vh, 7rem) clamp(1.25rem, 4vw, 3.5rem) clamp(1.5rem, 4vh, 2.75rem);
+    column-gap: clamp(0.5rem, 2vw, 2rem);
+  }
+
+  .hero-portrait-wrap {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    position: relative;
+    z-index: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+    margin-right: clamp(-1rem, -2vw, 0);
+  }
+
+  .hero-portrait {
+    display: block;
+    width: auto;
+    height: min(92svh, 92dvh, 56rem);
+    max-width: none;
+    object-fit: contain;
+    object-position: center bottom;
+    /* Soft edge blend — no rectangular box */
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 6%, #000 100%),
+      linear-gradient(to top, transparent 0%, #000 18%, #000 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 6%, #000 100%),
+      linear-gradient(to top, transparent 0%, #000 18%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.35));
+    animation: hero-portrait-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    position: relative;
+    z-index: 3;
+    align-self: end;
+    margin: 0 0 clamp(-0.5rem, -1.5vh, 0);
+    font-family: "Syne", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.75rem, 13.5vw, 11.5rem);
+    line-height: 0.82;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    pointer-events: none;
+    mix-blend-mode: normal;
+  }
+
+  .hero-name-line {
+    display: block;
+    animation: hero-name-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-name-line:nth-child(2) {
+    animation-delay: 0.08s;
+    /* Pull MONTES slightly over portrait for depth */
+    padding-right: clamp(0, 8vw, 6rem);
+  }
+
+  .hero-copy {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    z-index: 4;
+    max-width: 28rem;
+    padding-bottom: 0.25rem;
+    animation: hero-copy-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  }
+
+  .hero-role {
+    margin: 0 0 0.65rem;
+    font-family: "Outfit", system-ui, sans-serif;
+    font-size: clamp(0.95rem, 1.4vw, 1.125rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #acf038;
+  }
+
+  .hero-tagline {
+    margin: 0 0 1.5rem;
+    font-family: "Outfit", system-ui, sans-serif;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.45;
+    color: rgba(244, 244, 240, 0.78);
+    max-width: 22rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.35rem;
+    font-family: "Outfit", system-ui, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border-radius: 0;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-primary {
+    background: #acf038;
+    color: #0a0a0a;
+    border: 1px solid #acf038;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background: #c4f56a;
+    border-color: #c4f56a;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: #f4f4f0;
+    border: 1px solid rgba(244, 244, 240, 0.35);
+  }
+
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible {
+    border-color: #f4f4f0;
+    background: rgba(244, 244, 240, 0.06);
+  }
+
+  @keyframes hero-portrait-in {
+    from {
+      opacity: 0;
+      transform: translate3d(4%, 3%, 0) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes hero-name-in {
+    from {
+      opacity: 0;
+      transform: translate3d(-1.5rem, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes hero-copy-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.75rem, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /* —— Mobile / tablet —— */
+  @media (max-width: 899px) {
+    .hero-stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 0;
+      padding: clamp(4.75rem, 12vw, 5.5rem) clamp(1rem, 4vw, 1.5rem) 1.25rem;
+      min-height: 100svh;
+      min-height: 100dvh;
+    }
+
+    .hero-name {
+      order: 1;
+      z-index: 3;
+      margin: 0;
+      font-size: clamp(2.85rem, 17.5vw, 5.5rem);
+      line-height: 0.8;
+      letter-spacing: -0.05em;
+      width: 100%;
+    }
+
+    .hero-name-line:nth-child(2) {
+      padding-right: 0;
+    }
+
+    .hero-portrait-wrap {
+      order: 2;
+      z-index: 1;
+      width: 100%;
+      margin: -0.35rem 0 0;
+      justify-content: center;
+      flex: 1 1 auto;
+      min-height: 0;
+      /* Keep face clear of copy below */
+      max-height: min(58svh, 58dvh, 34rem);
+    }
+
+    .hero-portrait {
+      height: min(58svh, 58dvh, 34rem);
+      width: auto;
+      max-width: min(92vw, 26rem);
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+        linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
+      mask-image:
+        linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+        linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
+    }
+
+    .hero-copy {
+      order: 3;
+      z-index: 4;
+      max-width: none;
+      margin-top: 0.35rem;
+      padding-bottom: 0.5rem;
+      /* Sit under portrait, not over face */
+      background: linear-gradient(to top, #0a0a0a 70%, transparent);
+    }
+
+    .hero-tagline {
+      max-width: 22rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-watermark {
+      top: 36%;
+      font-size: clamp(4.5rem, 28vw, 9rem);
+    }
+  }
+
+  @media (max-width: 420px) {
+    .hero-name {
+      /* Fluid clamp so MONTES never clips */
+      font-size: clamp(2.55rem, 15.8vw, 3.6rem);
+      letter-spacing: -0.045em;
+    }
+
+    .hero-portrait-wrap {
+      margin-top: -0.15rem;
+      max-height: min(52svh, 28rem);
+    }
+
+    .hero-portrait {
+      height: min(52svh, 28rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-portrait,
+    .hero-name-line,
+    .hero-copy {
+      animation: none;
+    }
+  }
+</style>

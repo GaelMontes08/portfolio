@@ -66,27 +66,6 @@
     background: #000;
   }
 
-  .hero-bg {
-    background:
-      radial-gradient(ellipse 70% 50% at 72% 35%, color-mix(in oklab, var(--color-lime) 7%, transparent), transparent 55%),
-      linear-gradient(165deg, #0b0d0a 0%, #050505 42%, #000 100%);
-  }
-
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--color-foam) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--color-foam) 6%, transparent) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: radial-gradient(ellipse 80% 70% at 55% 40%, #000 20%, transparent 75%);
-    opacity: 0.55;
-  }
-
-  .hero-glow {
-    background:
-      radial-gradient(circle at 18% 22%, color-mix(in oklab, var(--color-lime) 10%, transparent), transparent 28%),
-      radial-gradient(circle at 82% 78%, color-mix(in oklab, var(--color-foam) 4%, transparent), transparent 30%);
-  }
-
   .grain::before {
     content: "";
     pointer-events: none;
@@ -133,36 +112,20 @@
   }
 }
 
-.motion-rise,
-.hero-rise {
+.motion-rise {
   animation: rise 0.95s var(--ease-out-expo) both;
 }
 
-.motion-rise-delay,
-.hero-rise-delay {
+.motion-rise-delay {
   animation: rise 1.05s var(--ease-out-expo) 0.12s both;
 }
 
-.motion-rise-delay-2,
-.hero-rise-delay-2 {
+.motion-rise-delay-2 {
   animation: rise 1.1s var(--ease-out-expo) 0.24s both;
 }
 
-.motion-portrait,
-.hero-portrait {
+.motion-portrait {
   animation: portrait-rise 1.35s var(--ease-out-expo) both;
-}
-
-.hero-bg-type {
-  animation: type-reveal 1.4s var(--ease-out-expo) 0.08s both;
-}
-
-.hero-card-disciplines {
-  animation: rise 1s var(--ease-out-expo) 0.45s both;
-}
-
-.hero-card-profile {
-  animation: rise 1s var(--ease-out-expo) 0.6s both;
 }
 
 .motion-glow {
@@ -180,19 +143,6 @@
   }
 }
 
-@keyframes type-reveal {
-  from {
-    opacity: 0;
-    letter-spacing: -0.02em;
-    transform: translateY(0.75rem);
-  }
-  to {
-    opacity: 1;
-    letter-spacing: -0.06em;
-    transform: translateY(0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -202,14 +152,7 @@
   .motion-rise-delay,
   .motion-rise-delay-2,
   .motion-portrait,
-  .motion-glow,
-  .hero-rise,
-  .hero-rise-delay,
-  .hero-rise-delay-2,
-  .hero-portrait,
-  .hero-bg-type,
-  .hero-card-disciplines,
-  .hero-card-profile {
+  .motion-glow {
     animation: none !important;
   }
 }
