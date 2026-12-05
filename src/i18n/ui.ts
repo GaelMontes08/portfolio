@@ -33,6 +33,10 @@ export const ui = {
     'hero.discDesign': 'Visual Design',
     'hero.discWeb': 'Web Development',
     'hero.role': 'Digital Creative',
+    'hero.tagline':
+      'I design, build and create digital experiences that make an impact.',
+    'hero.ctaWork': 'View selected work',
+    'hero.ctaContact': 'Get in touch',
     'hero.profileCta': 'Let’s talk',
     'about.heading': 'About',
     'about.body':
@@ -114,6 +118,10 @@ export const ui = {
     'hero.discDesign': 'Diseño visual',
     'hero.discWeb': 'Desarrollo web',
     'hero.role': 'Creativo digital',
+    'hero.tagline':
+      'Diseño, construyo y creo experiencias digitales que generan impacto.',
+    'hero.ctaWork': 'Ver trabajo seleccionado',
+    'hero.ctaContact': 'Escribirme',
     'hero.profileCta': 'Hablemos',
     'about.heading': 'Sobre mí',
     'about.body':
