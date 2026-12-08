@@ -573,6 +573,17 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
 </script>
 
 <style is:global>
+  /* Fallback matched to Syne's width and vertical metrics: if Syne arrives after first paint, the title doesn't move (CLS). */
+  @font-face {
+    font-family: 'Syne Title Fallback';
+    src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Arimo Bold'), local('Liberation Sans Bold'), local('Arial'), local('Arimo');
+    /* Width-matched to Syne ExtraBold (~1.67x Arial Bold); overrides are divided by size-adjust. */
+    font-weight: 800;
+    size-adjust: 167%;
+    ascent-override: 55.4%;
+    descent-override: 16.5%;
+    line-gap-override: 0%;
+  }
   .cs {
     --c-ink: #111315;
     --c-paper: #f3f0e9;
@@ -589,6 +600,7 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
 
   /* ---------- hero ---------- */
   .cs .cs-title {
+    font-family: 'Syne', 'Syne Title Fallback', sans-serif;
     font-size: clamp(2.5rem, 10.4vw, 9.5rem);
     line-height: 0.86;
     letter-spacing: -0.055em;
