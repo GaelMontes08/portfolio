@@ -42,6 +42,7 @@ const monthly: [string, number, boolean?][] = [
 export const loretoNoticias: CaseStudy = {
   slug: 'loreto-noticias',
   client: 'Loreto Noticias',
+  titleLines: ['Loreto', 'Noticias'],
   years: { from: '2020', to: '2026' },
   live: { href: 'https://loretonoticias.com/', label: 'loretonoticias.com' },
   meta: {

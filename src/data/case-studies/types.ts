@@ -51,6 +51,8 @@ export type ChartPoint = {
 export type CaseStudy = {
   slug: string;
   client: string;
+  /** Hero title split into fixed lines, so a late web font can't re-wrap it (CLS). Defaults to [all but last word, last word]. */
+  titleLines?: string[];
   years: { from: string; to: string };
   live: { href: string; label: string };
   meta: Localized<{ title: string; description: string }>;

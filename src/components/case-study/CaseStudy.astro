@@ -53,10 +53,9 @@ const idx = caseStudyProjects.findIndex((p) => p.caseStudy.slug === study.slug);
 const count = caseStudyProjects.length;
 const prev = count > 1 ? caseStudyProjects[(idx - 1 + count) % count] : undefined;
 const next = count > 1 ? caseStudyProjects[(idx + 1) % count] : undefined;
-// Keep the last word and the lime dot together so the dot never wraps alone.
+// Fixed title lines: the lime dot stays on the last line and a late font can't re-wrap the title.
 const titleWords = study.client.split(' ');
-const titleTail = titleWords.pop() ?? '';
-const titleHead = titleWords.join(' ');
+const titleLines = study.titleLines ?? (titleWords.length > 1 ? [titleWords.slice(0, -1).join(' '), titleWords[titleWords.length - 1]] : titleWords);
 // Lowest bar: where the reference-line label sits without touching a bar.
 const refAt = bars.reduce((a, b) => (b.value < a.value ? b : a), bars[0]).i;
 const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
@@ -76,7 +75,14 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
       </nav>
 
       <h1 class="cs-rise cs-title mt-6 font-display font-extrabold uppercase text-foam" style="--rd:.08s">
-        {titleHead}{titleHead && ' '}<span class="whitespace-nowrap">{titleTail}<span class="text-lime">.</span></span>
+        {
+          titleLines.map((line, i) => (
+            <span class="block whitespace-nowrap">
+              {line}
+              {i === titleLines.length - 1 && <span class="text-lime">.</span>}
+            </span>
+          ))
+        }
       </h1>
 
       <div class="cs-rise mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end lg:gap-16" style="--rd:.16s">
@@ -587,10 +593,10 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
     line-height: 0.86;
     letter-spacing: -0.055em;
   }
-  .cs .cs-approx { font-family: var(--font-body); font-weight: 500; margin-right: 0.04em; }
+  .cs .cs-approx { font-family: var(--font-body); font-weight: 400; margin-right: 0.04em; }
   .cs .cs-meta dt {
     font-size: 0.68rem;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--c-concrete);
@@ -626,13 +632,16 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
   .cs .cs-stat-v {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(2rem, 3.9vw, 3.4rem);
+    font-size: clamp(1.6rem, 3.1vw, 3rem);
     line-height: 0.95;
+    white-space: nowrap;
     letter-spacing: -0.045em;
     color: var(--c-lime);
   }
-  .cs .cs-stat-l { font-size: 0.92rem; line-height: 1.4; color: var(--c-paper); max-width: 24ch; }
-  .cs .cs-stat-s { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-concrete); }
+  /* Reserved height: label wrap can differ while the web font loads; keep the row (and the screenshot below) still. */
+  .cs .cs-stat-l { font-size: 0.92rem; line-height: 1.4; color: var(--c-paper); max-width: 26ch; min-height: 4.2em; }
+  @media (min-width: 1024px) { .cs .cs-stat-l { min-height: 2.8em; } }
+  .cs .cs-stat-s { font-size: 0.66rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-concrete); }
 
   .cs .cs-browser {
     margin-left: 0;
