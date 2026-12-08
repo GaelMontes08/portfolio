@@ -1,1 +1,128 @@
-[]
+[
+  {
+    "base": "/work/loreto-noticias/social/elecciones-2021",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 720,
+    "alt": {
+      "en": "Post design: 2021 runoff election results with candidate photos and percentages.",
+      "es": "Diseño de publicación: resultados de la segunda vuelta de las Elecciones 2021 con fotos de candidatos y porcentajes."
+    }
+  },
+  {
+    "base": "/work/loreto-noticias/social/covid-sintomas",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200,
+    "alt": {
+      "en": "Post design: woman in a face mask beside the question about COVID-19 symptoms.",
+      "es": "Diseño de publicación: mujer con mascarilla junto a la pregunta sobre síntomas de la COVID-19."
+    }
+  },
+  {
+    "base": "/work/loreto-noticias/social/cerron-prision",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200,
+    "alt": {
+      "en": "Post design: Vladimir Cerrón behind bars with a torn red PRISIÓN headline.",
+      "es": "Diseño de publicación: Vladimir Cerrón tras las rejas con un titular rojo rasgado PRISIÓN."
+    }
+  },
+  {
+    "base": "/work/loreto-noticias/social/pobreza",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200,
+    "alt": {
+      "en": "Post design: giant Perú pobreza type over a photo of a mother carrying her child, with Peruvian flag accents.",
+      "es": "Diseño de publicación: tipografía gigante Perú pobreza sobre la foto de una madre cargando a su hija, con banderas peruanas."
+    }
+  },
+  {
+    "base": "/work/loreto-noticias/social/discurso-onu",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200,
+    "alt": {
+      "en": "Post design: Dina Boluarte at the UN podium behind giant DISCURSO type.",
+      "es": "Diseño de publicación: Dina Boluarte en el podio de la ONU tras la tipografía gigante DISCURSO."
+    }
+  },
+  {
+    "base": "/work/loreto-noticias/social/telefonica",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200,
+    "alt": {
+      "en": "Post design: Telefónica building with a Peruvian flag and circular red type about its 3-year ban.",
+      "es": "Diseño de publicación: edificio de Telefónica con bandera peruana y texto circular rojo sobre su inhabilitación de 3 años."
+    }
+  },
+  {
+    "base": "/work/loreto-noticias/social/vizcarra",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200,
+    "alt": {
+      "en": "Post design: Martín Vizcarra portrait over red curves announcing his new political party.",
+      "es": "Diseño de publicación: retrato de Martín Vizcarra sobre curvas rojas anunciando su nuevo partido político."
+    }
+  },
+  {
+    "base": "/work/loreto-noticias/social/covid-tratamientos",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200,
+    "alt": {
+      "en": "Post design: pills in front of a red coronavirus asking which COVID-19 treatments work.",
+      "es": "Diseño de publicación: pastillas frente a un coronavirus rojo preguntando qué tratamientos contra la COVID-19 funcionan."
+    }
+  },
+  {
+    "base": "/work/loreto-noticias/social/loki-temporada-2",
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200,
+    "alt": {
+      "en": "Post design: Loki season 2 preview with orbit lines labeling release date, cast, trailer and plot.",
+      "es": "Diseño de publicación: avance de Loki temporada 2 con órbitas que señalan estreno, reparto, tráiler y trama."
+    }
+  }
+]
