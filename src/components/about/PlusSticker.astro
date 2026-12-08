@@ -38,7 +38,7 @@ const { rotate = '0deg', size = '5.4rem', class: className = '' } = Astro.props;
     height: var(--size);
     transform: rotate(calc(var(--r, 0deg) * var(--rk, 1)));
     transition: transform 1.2s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-    filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.35));
+    filter: drop-shadow(0 8px 6px rgb(0 0 0 / 0.4));
   }
   .sc-plus:hover {
     transform: rotate(calc((var(--r, 0deg) + 10deg) * var(--rk, 1)));

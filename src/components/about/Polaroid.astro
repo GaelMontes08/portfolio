@@ -50,11 +50,30 @@ const {
     position: relative;
     margin: 0;
     transform: rotate(calc(var(--r, 0deg) * var(--rk, 1)));
-    transition: transform 1.2s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3)) drop-shadow(0 20px 22px rgb(0 0 0 / 0.34));
+    transition: transform 1.3s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+  .sc-polaroid::before,
+  .sc-polaroid::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .sc-polaroid::before {
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 20px 28px -8px rgb(0 0 0 / 0.7);
+  }
+  .sc-polaroid::after {
+    opacity: 0;
+    box-shadow: 0 30px 40px -12px rgb(0 0 0 / 0.7);
+    transition: opacity 1.3s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
   }
   .sc-polaroid:hover {
-    transform: translateY(-6px) rotate(calc((var(--r, 0deg) - 1deg) * var(--rk, 1)));
+    transform: translateY(-5px) rotate(calc((var(--r, 0deg) - 1deg) * var(--rk, 1)));
+  }
+  .sc-polaroid:hover::after {
+    opacity: 1;
   }
   .sc-print {
     padding: 0.9rem 0.9rem 0;
@@ -121,6 +140,7 @@ const {
   }
   @media (prefers-reduced-motion: reduce) {
     .sc-polaroid,
+    .sc-polaroid::after,
     .sc-photo img {
       transition: none;
     }

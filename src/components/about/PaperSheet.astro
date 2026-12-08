@@ -47,17 +47,35 @@ const ringCount = 12;
 </Tag>
 
 <style>
+  /* Shadows are static pseudo-elements (no filter: drop-shadow). The lifted shadow
+     fades in with opacity on hover, so hover only costs compositor work. */
   .sc-sheet {
     position: relative;
     transform: rotate(calc(var(--r, 0deg) * var(--rk, 1)));
-    transition: transform 1.1s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
-      filter 1.1s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.28)) drop-shadow(0 14px 18px rgb(0 0 0 / 0.26));
-    will-change: transform;
+    transition: transform 1.2s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+  .sc-sheet::before,
+  .sc-sheet::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  .sc-sheet::before {
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.55), 0 14px 22px -8px rgb(0 0 0 / 0.6);
+  }
+  .sc-sheet::after {
+    opacity: 0;
+    box-shadow: 0 26px 34px -10px rgb(0 0 0 / 0.65);
+    transition: opacity 1.2s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
   }
   .sc-sheet:hover {
-    transform: translateY(-6px) rotate(calc((var(--r, 0deg) + var(--dr, 0.8deg)) * var(--rk, 1)));
-    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.26)) drop-shadow(0 26px 26px rgb(0 0 0 / 0.3));
+    transform: translateY(-5px) rotate(calc((var(--r, 0deg) + var(--dr, 0.8deg)) * var(--rk, 1)));
+  }
+  .sc-sheet:hover::after {
+    opacity: 1;
   }
 
   .sc-paper {
@@ -130,7 +148,7 @@ const ringCount = 12;
 
   @media (prefers-reduced-motion: reduce) {
     .sc-sheet,
-    .sc-sheet:hover {
+    .sc-sheet::after {
       transition: none;
     }
   }

@@ -34,8 +34,9 @@ const fontSize = Math.min(17, 390 / (ring.length * 0.9));
     width: var(--size);
     height: var(--size);
     transform: rotate(calc(var(--r, 0deg) * var(--rk, 1)));
-    transition: transform 1.2s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3)) drop-shadow(0 10px 12px rgb(0 0 0 / 0.3));
+    transition: transform 1.3s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 16px -6px rgb(0 0 0 / 0.6);
   }
   .sc-round:hover {
     transform: rotate(calc((var(--r, 0deg) + 8deg) * var(--rk, 1)));

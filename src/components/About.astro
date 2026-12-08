@@ -244,44 +244,53 @@ const email = 'gaelmontesluna@gmail.com';
 <style is:global>
   /* Nothing here leaks: every rule is under .about */
   .about {
+    background:
+      radial-gradient(70rem 26rem at 85% 0%, rgb(183 243 107 / 0.05), transparent 70%),
+      linear-gradient(180deg, #000 0%, #0a0b0c 14rem, #0a0b0c 100%);
     --a-ink: #111315;
     --a-paper: #f3f0e9;
     --a-lime: #b7f36b;
     --a-concrete: #858a8c;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
-    --a-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0 0.08 0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --a-grain: url('/about/grain.webp');
     --rk: 0.3;
   }
 
+  /* Ink board: quiet drafting grid in Concrete over Ink Black, same language as the hero grid.
+     Everything is static CSS plus one 3.7 KB tiled grain; nothing repaints on scroll. */
   .about .about-board {
     position: relative;
     margin-top: 2.25rem;
     padding: 1.25rem 1rem 1.75rem;
     border-radius: 10px;
-    border: 1px solid rgb(243 240 233 / 0.28);
-    outline: 1px solid rgb(243 240 233 / 0.12);
+    border: 1px solid rgb(243 240 233 / 0.2);
+    outline: 1px solid rgb(243 240 233 / 0.07);
     outline-offset: 7px;
-    background-color: #7c8184;
+    background-color: #111315;
     background-image:
-      radial-gradient(130% 95% at 50% 0%, rgb(255 255 255 / 0.1), transparent 55%),
-      radial-gradient(120% 100% at 50% 110%, rgb(0 0 0 / 0.38), transparent 60%),
-      radial-gradient(rgb(17 19 21 / 0.2) 1px, transparent 1.4px),
-      var(--a-grain);
-    background-size: auto, auto, 22px 22px, auto;
-    background-blend-mode: normal, normal, normal, multiply;
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25), inset 0 12px 40px rgb(0 0 0 / 0.25), 0 30px 60px rgb(0 0 0 / 0.45);
+      var(--a-grain),
+      radial-gradient(38rem 24rem at 100% 0%, rgb(183 243 107 / 0.075), transparent 70%),
+      linear-gradient(to right, rgb(133 138 140 / 0.24) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(133 138 140 / 0.24) 1px, transparent 1px),
+      linear-gradient(to right, rgb(133 138 140 / 0.11) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(133 138 140 / 0.11) 1px, transparent 1px),
+      linear-gradient(180deg, #16191b 0%, #0f1112 100%);
+    background-size: 128px 128px, auto, 144px 144px, 144px 144px, 24px 24px, 24px 24px, auto;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px, -1px -1px, -1px -1px, 0 0;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5);
     display: flex;
     flex-direction: column;
     gap: 2.4rem;
     overflow: clip;
+    contain: layout paint;
   }
   .about .cross {
     position: absolute;
     width: 0.9rem;
     height: 0.9rem;
     pointer-events: none;
-    opacity: 0.6;
+    opacity: 0.55;
     background:
       linear-gradient(var(--a-paper), var(--a-paper)) center / 100% 1.5px no-repeat,
       linear-gradient(var(--a-paper), var(--a-paper)) center / 1.5px 100% no-repeat;
@@ -542,17 +551,26 @@ const email = 'gaelmontesluna@gmail.com';
     .about .about-board { height: 68rem; }
   }
 
-  /* ---------- scroll entrance (armed by script only when motion is allowed) ---------- */
-  .about[data-motion='armed'] .piece {
-    opacity: 0;
-    translate: 0 2.4rem;
-    transition:
-      opacity 1.5s var(--ease) var(--d, 0s),
-      translate 1.8s var(--ease) var(--d, 0s);
-  }
-  .about[data-motion='armed'] .about-board.is-in .piece {
-    opacity: 1;
-    translate: 0 0;
+  /* ---------- scroll entrance ----------
+     Hidden by CSS from the first paint (no flash), only when scripting is on and motion is allowed.
+     Opacity, translate and scale only: all compositor-driven, no layout, no repaint. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .about .piece {
+      opacity: 0;
+      translate: 0 2.2rem;
+      scale: 0.965;
+      transition:
+        opacity 1.5s var(--ease) var(--stagger, 0s),
+        translate 1.9s var(--ease) var(--stagger, 0s),
+        scale 1.9s var(--ease) var(--stagger, 0s);
+    }
+    .about .piece.is-in {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+    .about .piece:not(.is-in) .sc-photo img { scale: 1.08; }
+    .about .sc-photo img { transition: scale 2.6s var(--ease) var(--stagger, 0s), transform 2.4s var(--ease); }
   }
   @media (prefers-reduced-motion: reduce) {
     .about .piece, .about .piece * { transition: none !important; }
@@ -561,21 +579,29 @@ const email = 'gaelmontesluna@gmail.com';
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-about]');
-  const board = root?.querySelector<HTMLElement>('[data-about-board]');
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (root && board && !calm && 'IntersectionObserver' in window) {
-    root.dataset.motion = 'armed';
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            board.classList.add('is-in');
-            io.disconnect();
-          }
-        }
-      },
-      { threshold: 0.12 },
-    );
-    io.observe(board);
+  if (root) {
+    const pieces = Array.from(root.querySelectorAll<HTMLElement>('.piece'));
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || !('IntersectionObserver' in window)) {
+      pieces.forEach((p) => p.classList.add('is-in'));
+    } else {
+      // One observer for all pieces: each settles in when it reaches the viewport,
+      // and pieces that arrive together get a small stagger.
+      const io = new IntersectionObserver(
+        (entries) => {
+          const hits = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
+          hits.forEach((e, i) => {
+            const el = e.target as HTMLElement;
+            el.style.setProperty('--stagger', `${(i * 0.12).toFixed(2)}s`);
+            el.classList.add('is-in');
+            io.unobserve(el);
+          });
+        },
+        { threshold: 0.06, rootMargin: '0px 0px -6% 0px' },
+      );
+      pieces.forEach((p) => io.observe(p));
+    }
   }
 </script>
