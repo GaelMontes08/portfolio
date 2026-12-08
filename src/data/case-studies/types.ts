@@ -26,7 +26,7 @@ export type CaseStat = {
 export type CaseStep = { year: string; title: string; body: string };
 
 export type CaseService = {
-  key: 'logo' | 'social' | 'ads' | 'web';
+  key: 'logo' | 'social' | 'ads' | 'web' | 'seo' | 'tracking';
   title: string;
   body: string;
   points?: string[];
@@ -48,6 +48,9 @@ export type ChartPoint = {
   partial?: boolean;
 };
 
+/** Section names a study can re-title when the default wording doesn't fit (e.g. "The build" instead of "The rebuild"). */
+export type CaseLabelKey = 'challenge' | 'timeline' | 'rebuild' | 'screens' | 'gallery';
+
 export type CaseStudy = {
   slug: string;
   client: string;
@@ -58,6 +61,8 @@ export type CaseStudy = {
   meta: Localized<{ title: string; description: string }>;
   summary: Localized<string>;
   roles: Localized<string[]>;
+  /** Optional per-language overrides for section labels. */
+  labels?: Localized<Partial<Record<CaseLabelKey, string>>>;
   heroStats: Localized<CaseStat[]>;
   heroImage: CaseImage;
   logo: CaseImage;
@@ -71,14 +76,16 @@ export type CaseStudy = {
     stack: string[];
     scores: Localized<{ value: string; label: string }[]>;
     scoresNote: Localized<string>;
-    compare: { before: CaseImage; after: CaseImage; beforeLabel: Localized<string>; afterLabel: Localized<string> };
+    /** Optional: leave out when there is no earlier version worth comparing. */
+    compare?: { before: CaseImage; after: CaseImage; beforeLabel: Localized<string>; afterLabel: Localized<string> };
     screens: CaseScreen[];
   };
   impact: {
     heading: Localized<string>;
     intro: Localized<string>;
     metrics: Localized<CaseMetric[]>;
-    chart: {
+    /** Optional: leave out when the numbers are too thin to chart. */
+    chart?: {
       title: Localized<string>;
       points: ChartPoint[];
       /** First month (YYYY-MM) of the new site; bars from here on are highlighted. */
