@@ -5,12 +5,14 @@ import { sectionHref, useTranslations } from '@/i18n/utils';
 interface Props {
   lang: Lang;
   alternate: string;
+  /** Inner pages pass their path in each language so EN/ES keeps the reader on the same page. */
+  alternates?: Record<Lang, string>;
 }
 
-const { lang, alternate } = Astro.props;
+const { lang, alternate, alternates } = Astro.props;
 const t = useTranslations(lang);
-const enHref = lang === 'en' ? sectionHref(lang, 'top') : '/';
-const esHref = lang === 'es' ? sectionHref(lang, 'top') : alternate;
+const enHref = alternates ? alternates.en : lang === 'en' ? sectionHref(lang, 'top') : '/';
+const esHref = alternates ? alternates.es : lang === 'es' ? sectionHref(lang, 'top') : alternate;
 
 const links = [
   { id: 'top', label: t('nav.home') },

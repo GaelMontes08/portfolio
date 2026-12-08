@@ -7,12 +7,22 @@ import Footer from '@/components/Footer.astro';
 
 interface Props {
   lang: Lang;
+  /** Per-page overrides (case-study pages). Defaults are the home-page values. */
+  title?: string;
+  description?: string;
+  /** Path of this page in every language, for hreflang and the EN/ES switch. */
+  alternates?: Record<Lang, string>;
+  ogImage?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, title: pageTitle, description: pageDescription, alternates, ogImage } = Astro.props;
 const t = useTranslations(lang);
 const alternate = getAlternateLangPath(lang, Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const title = pageTitle ?? t('meta.title');
+const description = pageDescription ?? t('meta.description');
+const hreflangs: Record<Lang, string> = alternates ?? { en: '/', es: '/es/' };
+const image = new URL(ogImage ?? '/portrait/gael-portrait-transparent.webp', Astro.site).href;
 ---
 
 <!doctype html>
@@ -21,7 +31,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={t('meta.description')} />
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
     <link rel="canonical" href={canonical} />
     {
@@ -29,25 +39,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         <link
           rel="alternate"
           hreflang={l}
-          href={new URL(l === 'en' ? '/' : `/${l}/`, Astro.site).href}
+          href={new URL(hreflangs[l], Astro.site).href}
         />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(hreflangs.en, Astro.site).href} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/brand/m-icon.png" />
     <link rel="preload" href="/fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/syne-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={t('meta.title')} />
-    <meta property="og:description" content={t('meta.description')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/portrait/gael-portrait-transparent.webp', Astro.site).href} />
+    <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={t('meta.title')} />
-    <meta name="twitter:description" content={t('meta.description')} />
-    <title>{t('meta.title')}</title>
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
+    <slot name="head" />
   </head>
   <body class="atmosphere grain">
     <a
@@ -56,7 +67,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     >
       Skip to content
     </a>
-    <Nav lang={lang} alternate={alternate} />
+    <Nav lang={lang} alternate={alternate} alternates={alternates} />
     <main id="main">
       <slot />
     </main>

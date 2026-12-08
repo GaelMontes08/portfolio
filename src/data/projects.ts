@@ -1,3 +1,8 @@
+import type { CaseStudy } from './case-studies/types';
+import { loretoNoticias } from './case-studies/loreto-noticias';
+
+export type { CaseStudy };
+
 export type Project = {
   id: string;
   kind: 'client' | 'personal';
@@ -5,6 +10,8 @@ export type Project = {
   descKey: string;
   href: string;
   github?: string;
+  /** When set, the project gets its own page at /work/[slug] and /es/trabajo/[slug]. */
+  caseStudy?: CaseStudy;
 };
 
 export const projects: Project[] = [
@@ -15,6 +22,7 @@ export const projects: Project[] = [
     descKey: 'work.loretoDesc',
     href: 'https://loretonoticias.com/',
     github: 'https://github.com/GaelMontes08/loreto-noticias',
+    caseStudy: loretoNoticias,
   },
   {
     id: 'casa',
@@ -33,6 +41,11 @@ export const projects: Project[] = [
     github: 'https://github.com/GaelMontes08/hotel-casa-del-jaguar',
   },
 ];
+
+/** Projects that have a case-study page, in display order. */
+export const caseStudyProjects = projects.filter(
+  (p): p is Project & { caseStudy: CaseStudy } => Boolean(p.caseStudy),
+);
 
 export const campaigns = [
   {
