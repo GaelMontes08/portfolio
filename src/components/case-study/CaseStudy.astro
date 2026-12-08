@@ -54,7 +54,7 @@ const numFmt = new Intl.NumberFormat('en-US');
 // Prev / next among projects that have a page.
 const idx = caseStudyProjects.findIndex((p) => p.caseStudy.slug === study.slug);
 const count = caseStudyProjects.length;
-const prev = count > 1 ? caseStudyProjects[(idx - 1 + count) % count] : undefined;
+const prev = count > 2 ? caseStudyProjects[(idx - 1 + count) % count] : undefined;
 const next = count > 1 ? caseStudyProjects[(idx + 1) % count] : undefined;
 // Fixed title lines: the lime dot stays on the last line and a late font can't re-wrap the title.
 const titleWords = study.client.split(' ');
@@ -831,6 +831,8 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
   .cs .cs-logo { width: 42%; max-width: 9rem; height: auto; border-radius: 6px; background: var(--c-paper); padding: 0.6rem; }
   .cs .cs-card-body { padding: 1.4rem 1.4rem 1.6rem; }
   .cs .cs-card-body h3 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.035em; text-transform: uppercase; line-height: 1; color: var(--c-paper); }
+  /* Four cards in ~178px columns: keep long titles inside the card between 1024 and 1279px. */
+  @media (min-width: 1024px) and (max-width: 1279px) { .cs .cs-card-body h3 { font-size: 1.15rem; } }
   .cs .cs-card-body > p { margin: 0.8rem 0 0; font-size: 0.97rem; line-height: 1.55; color: #c8c3b8; }
   .cs .s-p { stroke: var(--c-paper); }
   .cs .s-c { stroke: var(--c-concrete); }

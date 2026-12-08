@@ -82,7 +82,7 @@ export const casaDelJaguar: CaseStudy = {
   },
   challenge: {
     en: {
-      heading: 'A new presence, from zero.',
+      heading: 'A blank page.',
       body: [
         'Casa del Jaguar is a wellness retreat in the Amazon, in the city of Iquitos, Peru. When we started, the domain had no real website, so there was nothing to redesign: everything had to be built from scratch.',
         'The site had to work in Spanish and in English, explain the 7-day, 6-night stay clearly, let people apply and reserve, and be easy to find in search.',
@@ -90,7 +90,7 @@ export const casaDelJaguar: CaseStudy = {
       ],
     },
     es: {
-      heading: 'Una presencia nueva, desde cero.',
+      heading: 'Una página en blanco.',
       body: [
         'Casa del Jaguar es un retiro de bienestar en la Amazonía, en la ciudad de Iquitos, Perú. Cuando empezamos, el dominio no tenía un sitio real, así que no había nada que rediseñar: todo se tuvo que construir desde cero.',
         'El sitio tenía que funcionar en español y en inglés, explicar con claridad la estadía de 7 días y 6 noches, permitir postular y reservar, y ser fácil de encontrar en buscadores.',
@@ -120,13 +120,13 @@ export const casaDelJaguar: CaseStudy = {
     en: [
       {
         key: 'web',
-        title: 'Web design & development',
+        title: 'Web build',
         body: 'A bilingual site built from scratch, with desktop and mobile layouts.',
         points: ['Spanish and English with hreflang', 'Calendar, application form and PayPal deposit', 'WhatsApp button on every page'],
       },
       {
         key: 'logo',
-        title: 'Logo & photography',
+        title: 'Logo & photos',
         body: 'The jaguar-face logo and the property photos on the site are mine.',
         points: ['Logo with light and dark versions', 'Property and room photos served as WebP'],
       },
@@ -138,7 +138,7 @@ export const casaDelJaguar: CaseStudy = {
       },
       {
         key: 'tracking',
-        title: 'Analytics & tracking',
+        title: 'Tracking',
         body: 'Measuring what visitors do, without changing the booking flow.',
         points: ['GA4 with conversion events', 'Hotjar for behavior on the page'],
       },
@@ -146,13 +146,13 @@ export const casaDelJaguar: CaseStudy = {
     es: [
       {
         key: 'web',
-        title: 'Diseño y desarrollo web',
+        title: 'Sitio web',
         body: 'Un sitio bilingüe hecho desde cero, con diseños para escritorio y móvil.',
         points: ['Español e inglés con hreflang', 'Calendario, formulario de solicitud y depósito con PayPal', 'Botón de WhatsApp en todas las páginas'],
       },
       {
         key: 'logo',
-        title: 'Logo y fotografía',
+        title: 'Logo y fotos',
         body: 'El logo del rostro de jaguar y las fotos del lugar que se ven en el sitio son mías.',
         points: ['Logo con versiones clara y oscura', 'Fotos del lugar y las habitaciones en WebP'],
       },
@@ -164,7 +164,7 @@ export const casaDelJaguar: CaseStudy = {
       },
       {
         key: 'tracking',
-        title: 'Analítica y seguimiento',
+        title: 'Analítica',
         body: 'Medir lo que hacen los visitantes, sin cambiar el proceso de reserva.',
         points: ['GA4 con eventos de conversión', 'Hotjar para ver el comportamiento en la página'],
       },
@@ -263,7 +263,7 @@ export const casaDelJaguar: CaseStudy = {
     ],
   },
   impact: {
-    heading: { en: 'Guests, found organically.', es: 'Huéspedes, de forma orgánica.' },
+    heading: { en: 'A year together.', es: 'Un año juntos.' },
     intro: {
       en: 'In about a year of working together, we helped Casa del Jaguar gain more than 50 guests organically.',
       es: 'En cerca de un año de trabajo conjunto, ayudamos a Casa del Jaguar a ganar más de 50 huéspedes de forma orgánica.',
@@ -294,7 +294,7 @@ export const casaDelJaguar: CaseStudy = {
     },
   },
   gallery: {
-    heading: { en: 'Photography.', es: 'Fotografía.' },
+    heading: { en: 'Photos.', es: 'Fotos.' },
     intro: {
       en: 'A selection of the property and room photos I took for the site.',
       es: 'Una selección de las fotos del lugar y de las habitaciones que tomé para el sitio.',
