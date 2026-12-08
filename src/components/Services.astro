@@ -9,40 +9,466 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const services: { title: UiKey; desc: UiKey }[] = [
-  { title: 'services.webDesign', desc: 'services.webDesignDesc' },
-  { title: 'services.frontEnd', desc: 'services.frontEndDesc' },
-  { title: 'services.metaAds', desc: 'services.metaAdsDesc' },
-  { title: 'services.googleAds', desc: 'services.googleAdsDesc' },
-  { title: 'services.graphic', desc: 'services.graphicDesc' },
-  { title: 'services.marketing', desc: 'services.marketingDesc' },
-];
+const cards = ['web', 'design', 'marketing', 'av'] as const;
+const items = [1, 2, 3, 4];
+
+// Waveform bars for the audiovisual graphic (deterministic, no randomness at runtime).
+const wave = Array.from({ length: 56 }, (_, i) => {
+  const h = 6 + Math.abs(Math.sin(i * 0.55) * 13 + Math.sin(i * 1.7) * 7 + Math.cos(i * 0.21) * 5);
+  return { x: 44 + i * 9.9, h: Math.round(h * 10) / 10, i };
+});
 ---
 
-<section id="services" class="relative scroll-mt-24 border-t border-white/5 py-24 md:py-32">
-  <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="max-w-2xl">
-      <h2 class="font-display text-4xl font-bold tracking-[-0.03em] text-foam md:text-5xl">
-        {t('services.heading')}
-      </h2>
-      <p class="mt-4 text-base text-foam-dim md:text-lg">
+<section id="services" class="svc relative scroll-mt-24 overflow-hidden border-t border-white/5 py-24 md:py-32" data-services>
+  <!-- Static backdrop: same faint grid language as the hero. Nothing here animates or repaints. -->
+  <div class="hero-grid pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
+  <div class="svc-glow pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-5 md:px-8">
+    <header class="svc-head grid gap-6">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-lime">
+          {t('services.label')} <span class="text-foam-dim">/ 04</span>
+        </p>
+        <h2 class="mt-5 font-display text-[min(8.6vw,7rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.05em] text-foam">
+          {t('services.heading')}<span class="text-lime">.</span>
+        </h2>
+      </div>
+      <p class="max-w-md border-l border-lime/60 pl-5 text-base leading-relaxed text-foam-dim md:text-lg">
         {t('services.support')}
       </p>
-    </div>
+    </header>
 
-    <ul class="mt-14 grid list-none gap-0 p-0 sm:grid-cols-2 lg:grid-cols-3">
+    <ol class="svc-grid mt-14 list-none p-0 md:mt-20">
       {
-        services.map((service) => (
-          <li class="border-t border-white/10 py-7 pr-6">
-            <h3 class="font-display text-xl font-semibold tracking-[-0.02em] text-foam">
-              {t(service.title)}
-            </h3>
-            <p class="mt-3 max-w-[34ch] text-sm leading-relaxed text-foam-dim md:text-base">
-              {t(service.desc)}
-            </p>
+        cards.map((key, n) => (
+          <li class={`svc-card c${n + 1} ${key}`} data-card style={`--n:${n}`}>
+            <div class="svc-gfx" aria-hidden="true">
+              <span class="svc-num">
+                <b>{String(n + 1).padStart(2, '0')}</b>
+                <i>/ 04</i>
+              </span>
+
+              {key === 'web' && (
+                <svg viewBox="0 0 640 360" class="g-web" fill="none" stroke-width="1.5" stroke-linejoin="round">
+                  <rect class="draw s-p" pathLength="1" x="56" y="40" width="528" height="280" rx="10" style="--d:.35s" />
+                  <path class="draw s-c" pathLength="1" d="M56 76H584" style="--d:.7s" />
+                  <g class="pop" style="--d:.9s">
+                    <circle cx="78" cy="58" r="4" class="f-c" />
+                    <circle cx="94" cy="58" r="4" class="f-c" />
+                    <circle cx="110" cy="58" r="4" class="f-l" />
+                    <rect x="150" y="50" width="230" height="16" rx="8" class="s-c" />
+                    <path d="M164 58H214" class="s-l" stroke-width="2.5" stroke-linecap="round" />
+                  </g>
+                  <g class="pop" style="--d:1.1s">
+                    <rect x="76" y="92" width="16" height="16" rx="3" class="s-l" />
+                    <path d="M424 100H456M476 100H508M528 100H556" class="s-c" stroke-width="3" stroke-linecap="round" />
+                  </g>
+                  <g class="pop" style="--d:1.3s">
+                    <path d="M76 142H276" class="s-p" stroke-width="11" stroke-linecap="round" />
+                    <path d="M76 166H206" class="s-p" stroke-width="11" stroke-linecap="round" />
+                    <path d="M76 190H246M76 204H190" class="s-c" stroke-width="4" stroke-linecap="round" />
+                    <path class="caret s-l" d="M286 134V174" stroke-width="3" />
+                  </g>
+                  <g class="pop" style="--d:1.55s">
+                    <rect x="76" y="224" width="92" height="28" rx="14" class="f-l btn" />
+                    <path d="M96 238H148" stroke="#111315" stroke-width="3" stroke-linecap="round" />
+                  </g>
+                  <g class="pop" style="--d:1.7s">
+                    <rect x="330" y="116" width="234" height="138" rx="6" class="s-p w-img" />
+                    <path d="M330 116L564 254M564 116L330 254" class="s-c" stroke-opacity=".45" />
+                    <circle cx="520" cy="146" r="12" class="f-l" />
+                  </g>
+                  <g class="pop" style="--d:1.9s">
+                    <rect x="76" y="270" width="152" height="34" rx="4" class="s-c w-c1" />
+                    <rect x="244" y="270" width="152" height="34" rx="4" class="s-c w-c2" />
+                    <rect x="412" y="270" width="152" height="34" rx="4" class="s-c w-c3" />
+                  </g>
+                  <g class="hv-cursor">
+                    <g class="pop" style="--d:2.1s">
+                      <path d="M150 238l0 20 5.6-5 4.4 10 4-1.8-4.4-9.8 7.4-.6z" fill="#B7F36B" stroke="#111315" stroke-width="1.5" />
+                    </g>
+                  </g>
+                  <g class="hv-chip">
+                    <g class="pop" style="--d:2.2s">
+                      <rect x="476" y="286" width="118" height="46" rx="6" fill="#0a0c0b" class="s-l" />
+                      <text x="535" y="316" text-anchor="middle" class="t-d" font-size="20" fill="#B7F36B">{'</>'}</text>
+                    </g>
+                  </g>
+                </svg>
+              )}
+
+              {key === 'design' && (
+                <svg viewBox="0 0 480 360" class="g-design" fill="none" stroke-width="1.5" stroke-linejoin="round">
+                  <path class="s-c" d="M40 70H440M40 290H440M70 30V330M410 30V330" stroke-dasharray="3 6" stroke-opacity=".5" />
+                  <g class="hv-alt">
+                    <path class="s-p alt" pathLength="1" d="M70 250C120 330 200 230 250 170C300 110 370 40 410 110" stroke-width="1.5" stroke-dasharray="1" />
+                  </g>
+                  <path class="s-c" d="M70 250L70 120M190 90L310 250M380 250L410 110" stroke-opacity=".7" />
+                  <path class="draw s-l curve" pathLength="1" d="M70 250C70 120 190 90 250 170C310 250 380 250 410 110" stroke-width="3.5" style="--d:.4s" />
+                  <g class="pop" style="--d:1.5s">
+                    <circle cx="70" cy="120" r="4.5" class="f-ink s-p" />
+                    <circle cx="190" cy="90" r="4.5" class="f-ink s-p" />
+                    <circle cx="310" cy="250" r="4.5" class="f-ink s-p" />
+                    <circle cx="380" cy="250" r="4.5" class="f-ink s-p" />
+                    <rect x="64" y="244" width="12" height="12" class="f-p" />
+                    <rect x="403" y="103" width="12" height="12" class="f-p" />
+                    <rect x="243" y="163" width="14" height="14" class="f-l s-ink" />
+                  </g>
+                  <g class="pop" style="--d:1.2s">
+                    <rect x="320" y="262" width="124" height="78" rx="6" class="s-c" />
+                    <path d="M332 298H432" class="s-c" stroke-dasharray="2 4" stroke-opacity=".6" />
+                    <text x="382" y="298" text-anchor="middle" class="t-d aa" font-size="38" font-weight="800">Aa</text>
+                  </g>
+                  <g class="hv-sw">
+                    <g class="pop" style="--d:1.7s">
+                      <circle cx="102" cy="312" r="20" class="f-ink s-p sw1" />
+                    </g>
+                    <g class="pop" style="--d:1.85s">
+                      <circle cx="162" cy="312" r="20" class="f-p sw2" />
+                    </g>
+                    <g class="pop" style="--d:2s">
+                      <circle cx="222" cy="312" r="20" class="f-l sw3" />
+                    </g>
+                    <g class="pop" style="--d:2.15s">
+                      <circle cx="282" cy="312" r="20" class="f-c sw4" />
+                    </g>
+                  </g>
+                </svg>
+              )}
+
+              {key === 'marketing' && (
+                <svg viewBox="0 0 480 360" class="g-marketing" fill="none" stroke-width="1.5" stroke-linejoin="round">
+                  <rect class="draw s-p" pathLength="1" x="46" y="26" width="176" height="316" rx="28" style="--d:.35s" />
+                  <g class="pop" style="--d:1s">
+                    <path d="M110 44H158" class="s-c" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="76" cy="82" r="11" class="s-l" />
+                    <path d="M98 78H150M98 90H128" class="s-c" stroke-width="3" stroke-linecap="round" />
+                    <rect x="66" y="108" width="136" height="112" rx="6" class="s-p" />
+                    <circle cx="150" cy="148" r="16" class="f-l" />
+                    <path d="M66 220L108 170L136 198L158 176L202 220" class="s-c" />
+                    <circle cx="80" cy="246" r="7" class="s-c ic-heart" />
+                    <circle cx="106" cy="246" r="7" class="s-c" />
+                    <circle cx="132" cy="246" r="7" class="s-c" />
+                    <path d="M70 272H178M70 286H148" class="s-c" stroke-width="3" stroke-linecap="round" />
+                    <rect x="66" y="302" width="136" height="20" rx="4" class="s-c" stroke-opacity=".5" />
+                  </g>
+                  <path class="s-c" d="M270 316H452M270 316V96" stroke-opacity=".8" />
+                  <path class="s-c" d="M270 256H452M270 196H452M270 136H452" stroke-dasharray="2 6" stroke-opacity=".4" />
+                  <g class="bars">
+                    <rect class="grow f-c" x="288" y="276" width="22" height="40" rx="2" style="--d:1.2s" />
+                    <rect class="grow f-c" x="324" y="250" width="22" height="66" rx="2" style="--d:1.35s" />
+                    <rect class="grow f-c" x="360" y="262" width="22" height="54" rx="2" style="--d:1.5s" />
+                    <rect class="grow f-c" x="396" y="214" width="22" height="102" rx="2" style="--d:1.65s" />
+                    <rect class="grow f-p" x="432" y="170" width="22" height="146" rx="2" style="--d:1.8s" />
+                  </g>
+                  <path class="draw s-l" pathLength="1" d="M299 252L335 216L371 232L407 176L443 124" stroke-width="3.5" stroke-linecap="butt" style="--d:1.6s" />
+                  <g class="hv-proj">
+                    <path class="s-l proj" pathLength="1" d="M443 124L462 98" stroke-width="3" stroke-dasharray="1" />
+                  </g>
+                  <g class="pop" style="--d:2.4s">
+                    <circle cx="443" cy="124" r="6" class="f-l end" />
+                  </g>
+                  <g class="pop" style="--d:2.2s">
+                    <rect x="296" y="44" width="62" height="62" rx="12" class="f-l" />
+                    <path d="M322 58L316 92M338 58L332 92M311 69H345M309 82H343" stroke="#111315" stroke-width="5" stroke-linecap="round" />
+                  </g>
+                </svg>
+              )}
+
+              {key === 'av' && (
+                <svg viewBox="0 0 640 360" class="g-av" fill="none" stroke-width="1.5" stroke-linejoin="round">
+                  <rect class="draw s-c" pathLength="1" x="40" y="28" width="560" height="214" rx="6" style="--d:.3s" />
+                  <path class="s-c" d="M227 28V242M413 28V242M40 99V99M40 171H600M40 99H600" stroke-dasharray="2 6" stroke-opacity=".35" />
+                  <path class="draw s-p" pathLength="1" d="M56 66V46H76M584 66V46H564M56 204V224H76M584 204V224H564" stroke-width="2.5" style="--d:.8s" />
+                  <g class="hv-focus">
+                    <g class="pop" style="--d:1.1s">
+                      <path d="M300 135H340M320 115V155" class="s-p" stroke-opacity=".8" />
+                      <circle cx="320" cy="135" r="26" class="s-p" stroke-opacity=".5" />
+                    </g>
+                  </g>
+                  <g class="pop" style="--d:1.2s">
+                    <path d="M56 224L130 150L180 196L240 120L300 190L350 160L420 224" class="s-c" stroke-opacity=".7" />
+                    <circle cx="496" cy="92" r="22" class="s-l" />
+                  </g>
+                  <g class="pop" style="--d:1.4s">
+                    <circle class="rec" cx="82" cy="70" r="6" fill="#B7F36B" />
+                    <text x="96" y="75" class="t-d" font-size="13" font-weight="800" fill="#F3F0E9" letter-spacing="2">REC</text>
+                    <text x="82" y="214" class="t-d" font-size="14" font-weight="700" fill="#F3F0E9" letter-spacing="2">00:01:24:12</text>
+                  </g>
+                  <g class="pop" style="--d:1.7s">
+                    <rect x="40" y="262" width="150" height="22" rx="3" class="f-l" />
+                    <rect x="198" y="262" width="112" height="22" rx="3" class="s-p" />
+                    <rect x="318" y="262" width="198" height="22" rx="3" class="s-c" />
+                    <rect x="524" y="262" width="76" height="22" rx="3" class="s-p" />
+                  </g>
+                  <g class="wave">
+                    {wave.map((b) => (
+                      <path
+                        d={`M${b.x} ${322 - b.h}V${322 + b.h}`}
+                        class="bar s-c"
+                        stroke-width="3.5"
+                        stroke-linecap="round"
+                        style={`--k:${b.i % 9};--w:${(1.6 + (b.i % 5) * 0.35).toFixed(2)}s`}
+                      />
+                    ))}
+                  </g>
+                  <g class="hv-play">
+                    <g class="pop" style="--d:2.2s">
+                      <path d="M250 254V346" class="s-l" stroke-width="2" />
+                      <path d="M243 248H257L250 258Z" class="f-l" />
+                    </g>
+                  </g>
+                </svg>
+              )}
+            </div>
+
+            <div class="svc-body">
+              <h3 class="svc-title">{t(`services.${key}.title` as UiKey)}</h3>
+              <p class="svc-desc">{t(`services.${key}.desc` as UiKey)}</p>
+              <p class="svc-dl">{t('services.deliverables')}</p>
+              <ul class="svc-list">
+                {items.map((i) => (
+                  <li>{t(`services.${key}.i${i}` as UiKey)}</li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))
       }
-    </ul>
+    </ol>
   </div>
 </section>
+
+<style is:global>
+  .svc {
+    --s-ink: #111315;
+    --s-paper: #f3f0e9;
+    --s-lime: #b7f36b;
+    --s-concrete: #858a8c;
+    --s-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .svc .svc-glow {
+    background:
+      radial-gradient(48rem 24rem at 90% 0%, rgb(183 243 107 / 0.07), transparent 70%),
+      radial-gradient(40rem 22rem at 0% 100%, rgb(243 240 233 / 0.035), transparent 70%);
+  }
+
+  /* ---------- grid ---------- */
+  .svc .svc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .svc .svc-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid rgb(243 240 233 / 0.12);
+    border-radius: 8px;
+    background: #090b0a;
+    transition: border-color 0.9s var(--s-ease);
+    contain: layout paint;
+  }
+  .svc .svc-card:hover { border-color: rgb(183 243 107 / 0.55); }
+  @media (min-width: 640px) {
+    .svc .svc-card { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+    .svc .svc-gfx { border-bottom: 0 !important; border-right: 1px solid rgb(243 240 233 / 0.1); }
+  }
+  @media (min-width: 1024px) {
+    .svc .svc-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; }
+    .svc .svc-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .svc .svc-gfx { border-right: 0 !important; border-bottom: 1px solid rgb(243 240 233 / 0.1) !important; }
+    .svc .c1 { grid-column: span 7; }
+    .svc .c2 { grid-column: span 5; }
+    .svc .c3 { grid-column: span 5; }
+    .svc .c4 { grid-column: span 7; }
+  }
+
+  /* ---------- graphic panel ---------- */
+  .svc .svc-gfx {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 2.6rem 1.25rem 1.25rem;
+    border-bottom: 1px solid rgb(243 240 233 / 0.1);
+    background-color: #0b0d0c;
+    background-image:
+      radial-gradient(60% 70% at 50% 40%, rgb(183 243 107 / 0.06), transparent 75%),
+      linear-gradient(to right, rgb(133 138 140 / 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(133 138 140 / 0.1) 1px, transparent 1px);
+    background-size: auto, 32px 32px, 32px 32px;
+  }
+  .svc .svc-gfx svg { display: block; width: 100%; height: auto; max-height: 24rem; overflow: visible; }
+  .svc .svc-num {
+    position: absolute;
+    left: 1.1rem;
+    top: 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-family: var(--font-display);
+    line-height: 1;
+  }
+  .svc .svc-num b { font-size: 1.15rem; font-weight: 800; color: var(--s-lime); letter-spacing: -0.02em; }
+  .svc .svc-num i { font-style: normal; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; color: var(--s-concrete); }
+
+  /* ---------- svg paint helpers ---------- */
+  .svc .s-p { stroke: var(--s-paper); }
+  .svc .s-c { stroke: var(--s-concrete); }
+  .svc .s-l { stroke: var(--s-lime); }
+  .svc .s-ink { stroke: var(--s-ink); }
+  .svc .f-p { fill: var(--s-paper); stroke: none; }
+  .svc .f-c { fill: var(--s-concrete); stroke: none; }
+  .svc .f-l { fill: var(--s-lime); stroke: none; }
+  .svc .f-ink { fill: #0b0d0c; }
+  .svc .s-p.f-ink, .svc .f-ink.s-p { stroke: var(--s-paper); }
+  .svc .f-l.s-ink { stroke: var(--s-ink); }
+  .svc .t-d { font-family: var(--font-display); }
+  .svc .aa { fill: var(--s-paper); }
+  .svc .pop, .svc .draw, .svc .grow, .svc .bar { transform-box: fill-box; }
+  .svc .grow { transform-origin: 50% 100%; }
+  .svc .bar { transform-origin: 50% 50%; }
+  .svc .rec { transform-box: fill-box; transform-origin: center; }
+
+  /* hover states: transitions on wrappers only (never on reveal-animated nodes) */
+  .svc .hv-cursor,
+  .svc .hv-chip,
+  .svc .hv-sw circle,
+  .svc .hv-play,
+  .svc .hv-focus { transition: translate 1.3s var(--s-ease), scale 1.3s var(--s-ease); }
+  .svc .w-img,
+  .svc .w-c1, .svc .w-c2, .svc .w-c3,
+  .svc .ic-heart,
+  .svc .aa { transition: stroke 0.9s var(--s-ease), fill 0.9s var(--s-ease); }
+  .svc .alt, .svc .proj { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--s-ease); }
+  .svc .svc-card:hover .hv-cursor { translate: 206px 36px; }
+  .svc .svc-card:hover .hv-chip { translate: 0 -8px; }
+  .svc .svc-card:hover .w-c3 { stroke: var(--s-lime); }
+  .svc .svc-card:hover .w-img { stroke: var(--s-lime); }
+  .svc .svc-card:hover .alt { stroke-dashoffset: 0; }
+  .svc .svc-card:hover .aa { fill: var(--s-lime); }
+  .svc .svc-card:hover .hv-sw .sw1 { translate: 0 -10px; }
+  .svc .svc-card:hover .hv-sw .sw2 { translate: 0 -16px; transition-delay: 0.08s; }
+  .svc .svc-card:hover .hv-sw .sw3 { translate: 0 -22px; transition-delay: 0.16s; }
+  .svc .svc-card:hover .hv-sw .sw4 { translate: 0 -28px; transition-delay: 0.24s; }
+  .svc .svc-card:hover .ic-heart { stroke: var(--s-lime); fill: var(--s-lime); }
+  .svc .svc-card:hover .proj { stroke-dashoffset: 0; }
+  .svc .svc-card:hover .hv-play { translate: 232px 0; }
+  .svc .svc-card:hover .hv-focus { scale: 0.82; }
+  .svc .hv-focus { transform-box: fill-box; transform-origin: center; }
+
+  /* ---------- text ---------- */
+  .svc .svc-body { display: flex; flex-direction: column; padding: 1.5rem 1.4rem 1.6rem; }
+  .svc .svc-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 5.4vw, 2rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    color: var(--s-paper);
+  }
+  .svc .svc-desc { margin: 0.9rem 0 0; max-width: 40ch; font-size: 1rem; line-height: 1.55; color: #c8c3b8; }
+  .svc .svc-dl {
+    margin: 1.4rem 0 0.4rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--s-lime);
+  }
+  .svc .svc-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0 1.25rem; }
+  .svc .svc-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid rgb(243 240 233 / 0.1);
+    font-size: 0.93rem;
+    line-height: 1.35;
+    color: var(--s-paper);
+  }
+  .svc .svc-list li::before { content: ''; flex: none; width: 0.5rem; height: 2px; transform: translateY(-0.2rem); background: var(--s-lime); }
+  @media (min-width: 1024px) {
+    .svc .svc-body { padding: 1.7rem 1.8rem 1.9rem; }
+    .svc .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc .svc-title { font-size: 1.85rem; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .svc .svc-title { font-size: 1.6rem; }
+  }
+
+  /* ---------- reveal + graphic motion ----------
+     Cards are hidden by CSS from the first paint, only when scripting is on and motion is allowed.
+     Everything moves with opacity / translate / scale (compositor) or stroke-dashoffset on tiny SVG paths,
+     and only once, when the card arrives. Loops run only while the card is on screen (.is-live). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .svc .svc-card {
+      opacity: 0;
+      translate: 0 2.2rem;
+      scale: 0.975;
+      transition:
+        opacity 1.5s var(--s-ease) var(--stagger, 0s),
+        translate 1.9s var(--s-ease) var(--stagger, 0s),
+        scale 1.9s var(--s-ease) var(--stagger, 0s),
+        border-color 0.9s var(--s-ease);
+    }
+    .svc .svc-card.is-in { opacity: 1; translate: 0 0; scale: 1; }
+
+    .svc .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .svc .pop { opacity: 0; }
+    .svc .grow { scale: 1 0; }
+    .svc .svc-card.is-in .draw { animation: svc-draw 1.8s var(--s-ease) var(--d, 0s) forwards; }
+    .svc .svc-card.is-in .pop { animation: svc-pop 1.5s var(--s-ease) var(--d, 0s) forwards; }
+    .svc .svc-card.is-in .grow { animation: svc-grow 1.6s var(--s-ease) var(--d, 0s) forwards; }
+
+    .svc .svc-card.is-live .caret { animation: svc-blink 1.2s steps(1) infinite; }
+    .svc .svc-card.is-live .rec { animation: svc-pulse 2.4s ease-in-out infinite; }
+    .svc .svc-card.is-live .end { animation: svc-pulse 2.8s ease-in-out infinite; }
+    .svc .svc-card.is-live .bar { animation: svc-wave var(--w, 2s) ease-in-out calc(var(--k) * -0.31s) infinite alternate; }
+  }
+  @keyframes svc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes svc-pop { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes svc-grow { from { scale: 1 0; } to { scale: 1 1; } }
+  @keyframes svc-blink { 50% { opacity: 0; } }
+  @keyframes svc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  @keyframes svc-wave { from { scale: 1 0.4; } to { scale: 1 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svc .svc-card, .svc .svc-card * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-services]');
+  if (root) {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-card]'));
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || !('IntersectionObserver' in window)) {
+      cards.forEach((c) => c.classList.add('is-in'));
+    } else {
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          const hits = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
+          hits.forEach((e, i) => {
+            const el = e.target as HTMLElement;
+            el.style.setProperty('--stagger', `${(i * 0.14).toFixed(2)}s`);
+            el.classList.add('is-in');
+            reveal.unobserve(el);
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      );
+      // Loops only run while a card is on screen.
+      const live = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.target.classList.toggle('is-live', e.isIntersecting)),
+        { rootMargin: '80px 0px' },
+      );
+      cards.forEach((c) => {
+        reveal.observe(c);
+        live.observe(c);
+      });
+    }
+  }
+</script>
