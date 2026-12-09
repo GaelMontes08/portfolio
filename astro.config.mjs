@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   // Use the live Vercel URL until gaelmontes.com is bought and connected.
-  site: 'https://portfolio-blue-iota-48.vercel.app',
+  site: 'https://www.gaelmontes.com',
   output: 'static',
   adapter: vercel(),
   trailingSlash: 'ignore',
