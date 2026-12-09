@@ -46,7 +46,7 @@ const listed = projects.filter((p) => !p.caseStudy);
             </a>
             <div class="work-feature-body">
               <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-lime">
-                {t('work.featured')} · {cs.years.from}–{cs.years.to}
+                {t('work.featured')} · {cs.years.from === cs.years.to ? cs.years.from : `${cs.years.from}–${cs.years.to}`}
               </span>
               <h3 class="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-foam md:text-4xl">
                 <a href={href} class="text-foam no-underline transition-colors hover:text-lime">{t(project.titleKey as UiKey)}</a>

@@ -1,6 +1,7 @@
 import type { CaseStudy } from './case-studies/types';
 import { loretoNoticias } from './case-studies/loreto-noticias';
 import { casaDelJaguar } from './case-studies/casa-del-jaguar';
+import { hotelCasaDelJaguar } from './case-studies/hotel-casa-del-jaguar';
 
 export type { CaseStudy };
 
@@ -41,6 +42,7 @@ export const projects: Project[] = [
     descKey: 'work.hotelDesc',
     href: 'https://www.hotelcasadeljaguar.com/',
     github: 'https://github.com/GaelMontes08/hotel-casa-del-jaguar',
+    caseStudy: hotelCasaDelJaguar,
   },
 ];
 

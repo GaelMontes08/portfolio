@@ -26,7 +26,7 @@ export type CaseStat = {
 export type CaseStep = { year: string; title: string; body: string };
 
 export type CaseService = {
-  key: 'logo' | 'social' | 'ads' | 'web' | 'seo' | 'tracking';
+  key: 'logo' | 'social' | 'ads' | 'web' | 'seo' | 'tracking' | 'listings';
   title: string;
   body: string;
   points?: string[];

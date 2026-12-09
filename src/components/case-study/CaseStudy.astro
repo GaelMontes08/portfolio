@@ -97,7 +97,7 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
           </div>
           <div>
             <dt>{t('case.years')}</dt>
-            <dd>{study.years.from}–{study.years.to}</dd>
+            <dd>{study.years.from === study.years.to ? study.years.from : `${study.years.from}–${study.years.to}`}</dd>
           </div>
           <div class="col-span-2">
             <dt>{t('case.role')}</dt>
@@ -191,7 +191,7 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
                 <span class="cs-card-n">{String(i + 1).padStart(2, '0')}</span>
                 {s.key === 'logo' && (
                   <img
-                    class="cs-logo"
+                    class:list={['cs-logo', { 'is-wide': study.logo.w / study.logo.h > 1.5 }]}
                     src={src(study.logo, 320)}
                     srcset={srcset(study.logo)}
                     sizes="160px"
@@ -228,6 +228,16 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
                     <path d="M112 76l28 28" class="s-l" stroke-width="3" />
                     <path d="M72 62l12-10 10 6 14-16" class="s-l" stroke-width="2.5" />
                     <path d="M150 28h20M150 38h14" class="s-c" stroke-width="3" />
+                  </svg>
+                )}
+                {s.key === 'listings' && (
+                  <svg viewBox="0 0 200 120" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="44" y="18" width="112" height="24" rx="4" class="s-p" />
+                    <rect x="44" y="48" width="112" height="24" rx="4" class="s-c" />
+                    <rect x="44" y="78" width="112" height="24" rx="4" class="s-c" />
+                    <path d="M56 30l5 5 9-10" class="s-l" stroke-width="2.5" />
+                    <path d="M56 60l5 5 9-10M56 90l5 5 9-10" class="s-l" stroke-width="2" />
+                    <path d="M84 30h50M84 60h40M84 90h46" class="s-c" stroke-width="3" />
                   </svg>
                 )}
                 {s.key === 'tracking' && (
@@ -829,6 +839,7 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
   .cs .cs-card-gfx svg { width: 100%; max-width: 15rem; height: auto; }
   .cs .cs-card-n { position: absolute; left: 1rem; top: 0.85rem; font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--c-lime); }
   .cs .cs-logo { width: 42%; max-width: 9rem; height: auto; border-radius: 6px; background: var(--c-paper); padding: 0.6rem; }
+  .cs .cs-logo.is-wide { width: 78%; max-width: 15rem; }
   .cs .cs-card-body { padding: 1.4rem 1.4rem 1.6rem; }
   .cs .cs-card-body h3 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.035em; text-transform: uppercase; line-height: 1; color: var(--c-paper); }
   /* Four cards in ~178px columns: keep long titles inside the card between 1024 and 1279px. */
@@ -1082,7 +1093,7 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
   .cs .cs-quote .cs-tag { font-size: 0.68rem; color: var(--c-concrete); }
 
   /* end */
-  .cs .cs-end-grid { display: grid; gap: 3rem; }
+  .cs .cs-end-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   @media (min-width: 1024px) { .cs .cs-end-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; } }
   .cs .cs-pager { display: grid; border-top: 1px solid var(--c-line); }
   .cs .cs-pager a {
@@ -1095,7 +1106,7 @@ const testimonialTranslated = study.testimonial?.translatedIn?.includes(lang);
     transition: color 0.9s var(--c-ease);
   }
   .cs .cs-pager small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-concrete); }
-  .cs .cs-pager span { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.035em; text-transform: uppercase; color: var(--c-paper); transition: color 0.9s var(--c-ease); }
+  .cs .cs-pager span { font-family: var(--font-display); font-size: clamp(1.2rem, 6.2vw, 1.6rem); font-weight: 800; letter-spacing: -0.035em; text-transform: uppercase; color: var(--c-paper); transition: color 0.9s var(--c-ease); }
   .cs .cs-pager a:hover span { color: var(--c-lime); }
 
   /* ---------- motion ---------- */
