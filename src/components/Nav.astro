@@ -23,7 +23,7 @@ const links = [
 ] as const;
 ---
 
-<header class="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-ink/55 backdrop-blur-md">
+<header class="site-nav fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-ink/55 backdrop-blur-md" data-nav>
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 md:px-8 lg:max-w-7xl">
     <a
       href={sectionHref(lang, 'top')}
@@ -111,7 +111,27 @@ const links = [
   </div>
 </header>
 
+<style>
+  /* Once scrolled, the bar turns nearly solid Ink so light content passing under it can't show through. */
+  .site-nav {
+    transition:
+      background-color 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .site-nav.is-scrolled {
+    background-color: rgb(17 19 21 / 0.94);
+    border-bottom-color: rgb(243 240 233 / 0.1);
+  }
+</style>
+
 <script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  if (nav) {
+    const sync = () => nav.classList.toggle('is-scrolled', window.scrollY > 24);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+  }
+
   const toggle = document.querySelector('[data-menu-toggle]');
   const panel = document.querySelector('[data-menu-panel]');
   if (toggle && panel) {
