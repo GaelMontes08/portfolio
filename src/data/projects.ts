@@ -72,7 +72,7 @@ export const contact = {
   email: 'gaelmontesluna@gmail.com',
   whatsapp: '+51917811803',
   whatsappDisplay: '+51 917 811 803',
-  x: 'https://x.com/jb1rd08',
-  xHandle: '@jb1rd08',
+  x: 'https://x.com/gaelmontes_pe',
+  xHandle: '@gaelmontes_pe',
   linkedin: 'https://www.linkedin.com/in/gael-montes/',
 } as const;
