@@ -2,7 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CaseStudy from '@/components/case-study/CaseStudy.astro';
 import { caseStudyProjects, type CaseStudy as Study } from '@/data/projects';
-import { caseStudyPath } from '@/i18n/utils';
+import { caseStudyPath, getLocalizedHome } from '@/i18n/utils';
+import { caseStudyGraph } from '@/lib/seo';
 
 export function getStaticPaths() {
   return caseStudyProjects.map((p) => ({ params: { slug: p.caseStudy.slug }, props: { study: p.caseStudy } }));
@@ -11,10 +12,22 @@ export function getStaticPaths() {
 const lang = 'en' as const;
 const { study } = Astro.props as { study: Study };
 const alternates = { en: caseStudyPath('en', study.slug), es: caseStudyPath('es', study.slug) };
-const ogImage = `${study.heroImage.base}-1440.webp`;
+const ogImage = `/og/${study.slug}-${lang}.png`;
+const jsonLd = caseStudyGraph({
+  lang,
+  path: `${alternates[lang]}/`,
+  homePath: getLocalizedHome(lang),
+  title: study.meta[lang].title,
+  description: study.meta[lang].description,
+  client: study.client,
+  clientUrl: study.live.href,
+  from: study.years.from,
+  to: study.years.to,
+  image: ogImage,
+});
 ---
 
-<BaseLayout lang={lang} title={study.meta[lang].title} description={study.meta[lang].description} alternates={alternates} ogImage={ogImage}>
+<BaseLayout lang={lang} title={study.meta[lang].title} description={study.meta[lang].description} alternates={alternates} ogImage={ogImage} jsonLd={jsonLd}>
   <link slot="head" rel="preload" as="image" type="image/webp" imagesrcset={study.heroImage.widths.map((w) => `${study.heroImage.base}-${w}.webp ${w}w`).join(', ')} imagesizes="(min-width: 1280px) 1216px, calc(100vw - 2.5rem)" fetchpriority="high" />
   <CaseStudy lang={lang} study={study} />
 </BaseLayout>

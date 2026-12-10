@@ -1,0 +1,45 @@
+# Gael Montes
+
+> Gael Montes is a self-taught digital creative in Iquitos, Perú, offering web design and development, graphic and visual design, digital marketing and audiovisual production. Site available in English and Spanish.
+
+## Pages
+
+- [Home (English)](https://www.gaelmontes.com/): Portfolio of Gael Montes with about, services, selected work, marketing campaigns and contact details.
+- [Inicio (Español)](https://www.gaelmontes.com/es/): Spanish version of the portfolio with the same sections.
+
+## Case studies
+
+- [Loreto Noticias](https://www.gaelmontes.com/work/loreto-noticias/): Six years with a growing local news outlet in Iquitos: logo, social media, Facebook ads and a headless WordPress + Next.js rebuild.
+- [Casa del Jaguar](https://www.gaelmontes.com/work/casa-del-jaguar/): A wellness retreat in the Amazon (Iquitos, Peru): a bilingual website built from scratch with booking flow, logo, photography, SEO and tracking.
+- [Hotel Casa del Jaguar](https://www.gaelmontes.com/work/hotel-casa-del-jaguar/): A new hotel in Iquitos: bilingual landing page, listings on Booking.com, Expedia and TripAdvisor, SEO, photography and an adapted logo.
+
+## Casos de estudio (Español)
+
+- [Loreto Noticias](https://www.gaelmontes.com/es/trabajo/loreto-noticias/): Seis años con un medio local en crecimiento: logo, redes sociales, anuncios en Facebook y un sitio web headless con WordPress y Next.js.
+- [Casa del Jaguar](https://www.gaelmontes.com/es/trabajo/casa-del-jaguar/): Un retiro de bienestar en la Amazonía (Iquitos, Perú): sitio bilingüe desde cero con reservas, logo, fotografía, SEO y analítica.
+- [Hotel Casa del Jaguar](https://www.gaelmontes.com/es/trabajo/hotel-casa-del-jaguar/): Un hotel nuevo en Iquitos: página bilingüe, fichas en Booking.com, Expedia y TripAdvisor, SEO, fotografía y logo adaptado.
+
+## Services
+
+- Web design and development: responsive websites, landing pages, UI and design systems, performance and SEO basics.
+- Graphic and visual design: logo and brand identity, color and type systems, social media assets, print and collateral.
+- Digital marketing: social media management, content strategy, Meta Ads campaigns, SEO.
+- Audiovisual production: video production, photography, editing and color, motion and social video.
+
+## Key Facts
+
+- Name: Gael Montes
+- Role: Independent digital creative (self-taught), working since 2020
+- Location: Iquitos, Perú
+- Languages: English, Spanish
+- Also studying accounting at Universidad Nacional de la Amazonía Peruana
+
+## Contact
+
+- Website: https://www.gaelmontes.com/
+- Email: gaelmontesluna@gmail.com
+- X: https://x.com/gaelmontes_pe
+- LinkedIn: https://www.linkedin.com/in/gael-montes/
+- Instagram: https://www.instagram.com/gael.montesl/
+- Fiverr: https://www.fiverr.com/gaelmontes_pe
+- GitHub: https://github.com/GaelMontes08

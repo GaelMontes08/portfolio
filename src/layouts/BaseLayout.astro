@@ -4,6 +4,7 @@ import { languages, type Lang } from '@/i18n/ui';
 import { getAlternateLangPath, useTranslations } from '@/i18n/utils';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
+import { GA_MEASUREMENT_ID, homeGraph } from '@/lib/seo';
 
 interface Props {
   lang: Lang;
@@ -13,16 +14,61 @@ interface Props {
   /** Path of this page in every language, for hreflang and the EN/ES switch. */
   alternates?: Record<Lang, string>;
   ogImage?: string;
+  /** Keep a page out of the index (404). */
+  noindex?: boolean;
+  /** JSON-LD object for the page. Home pages get the Person/WebSite/ProfessionalService graph by default. */
+  jsonLd?: object;
 }
 
-const { lang, title: pageTitle, description: pageDescription, alternates, ogImage } = Astro.props;
+const { lang, title: pageTitle, description: pageDescription, alternates, ogImage, noindex, jsonLd } = Astro.props;
 const t = useTranslations(lang);
 const alternate = getAlternateLangPath(lang, Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const title = pageTitle ?? t('meta.title');
 const description = pageDescription ?? t('meta.description');
-const hreflangs: Record<Lang, string> = alternates ?? { en: '/', es: '/es/' };
-const image = new URL(ogImage ?? '/portrait/gael-portrait-transparent.webp', Astro.site).href;
+const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const hreflangs: Record<Lang, string> = alternates
+  ? { en: withSlash(alternates.en), es: withSlash(alternates.es) }
+  : { en: '/', es: '/es/' };
+const image = new URL(ogImage ?? '/og-image.png', Astro.site).href;
+const imageAlt = title;
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/es' || Astro.url.pathname === '/es/';
+const graph = jsonLd ?? (isHome ? homeGraph(lang, Astro.url.pathname, title) : undefined);
+const gaScript = `
+(function () {
+  if (location.hostname !== 'www.gaelmontes.com') return;
+  var ID = '${GA_MEASUREMENT_ID}';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', ID);
+  var loaded = false;
+  var evts = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    evts.forEach(function (e) { removeEventListener(e, load); });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+  evts.forEach(function (e) { addEventListener(e, load, { passive: true }); });
+  addEventListener('load', function () { setTimeout(load, 8000); });
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '', m = null;
+    if (h.indexOf('mailto:') === 0) m = 'email';
+    else if (h.indexOf('wa.me') > -1) m = 'whatsapp';
+    else if (h.indexOf('linkedin.com') > -1) m = 'linkedin';
+    else if (h.indexOf('x.com') > -1) m = 'x';
+    if (m) gtag('event', 'contact_click', { method: m, page_path: location.pathname });
+  });
+})();`;
+const ogLocale = lang === 'es' ? 'es_PE' : 'en_US';
+const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_PE';
 ---
 
 <!doctype html>
@@ -33,7 +79,9 @@ const image = new URL(ogImage ?? '/portrait/gael-portrait-transparent.webp', Ast
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
-    <link rel="canonical" href={canonical} />
+    <meta name="author" content="Gael Montes" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {
       (Object.keys(languages) as Lang[]).map((l) => (
         <link
@@ -44,21 +92,35 @@ const image = new URL(ogImage ?? '/portrait/gael-portrait-transparent.webp', Ast
       ))
     }
     <link rel="alternate" hreflang="x-default" href={new URL(hreflangs.en, Astro.site).href} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/brand/m-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/syne-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gael Montes" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlt} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@gaelmontes_pe" />
+    <meta name="twitter:creator" content="@gaelmontes_pe" />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <title>{title}</title>
+    {graph && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />}
     <slot name="head" />
+    {!noindex && <script is:inline set:html={gaScript} />}
   </head>
   <body class="atmosphere grain">
     <a

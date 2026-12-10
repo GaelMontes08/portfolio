@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout lang="en" title="Page not found — Gael Montes" description="This page does not exist. Go back to the portfolio of Gael Montes, a digital creative in Iquitos, Perú." alternates={{ en: '/', es: '/es/' }} noindex>
+  <section class="mx-auto flex min-h-[80vh] max-w-3xl flex-col justify-center px-5 py-32 md:px-8">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-lime">404</p>
+    <h1 class="mt-4 font-display text-5xl font-bold tracking-[-0.03em] text-foam md:text-6xl">Page not found.</h1>
+    <p class="mt-5 max-w-xl text-base text-foam-dim md:text-lg">
+      The page you're looking for doesn't exist or has moved. Head back to the portfolio.
+    </p>
+    <ul class="mt-10 flex list-none flex-wrap gap-x-8 gap-y-3 p-0 text-lg">
+      <li><a class="text-foam no-underline hover:text-lime" href="/">Home</a></li>
+      <li><a class="text-foam no-underline hover:text-lime" href="/#work">Selected work</a></li>
+      <li><a class="text-foam no-underline hover:text-lime" href="/#contact">Contact</a></li>
+      <li><a class="text-foam no-underline hover:text-lime" href="/es/">Español</a></li>
+    </ul>
+  </section>
+</BaseLayout>
