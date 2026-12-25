@@ -1,0 +1,252 @@
+---
+import type { Lang } from '@/i18n/ui';
+import { giftTools } from '@/data/gift';
+import { sectionHref, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="gift relative isolate pt-[4.5rem]">
+  <div class="hero-bg absolute inset-0" aria-hidden="true">
+    <div class="hero-grid absolute inset-0"></div>
+    <div class="hero-glow absolute inset-0"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-5xl px-5 pb-20 pt-8 md:px-8 md:pb-28 md:pt-14">
+    <header class="gift-head">
+      <p class="gift-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="4.5" y="12" width="19" height="12.5" rx="1.5" stroke="currentColor" stroke-width="1.5"></rect>
+          <path d="M4.5 16.5h19" stroke="currentColor" stroke-width="1.5"></path>
+          <path d="M14 12v12.5" stroke="currentColor" stroke-width="1.5"></path>
+          <path
+            d="M14 12c-2.4-3.8-6.6-3.6-6.6-1.2 0 1.8 2.4 2.4 6.6 1.2 4.2 1.2 6.6.6 6.6-1.2 0-2.4-4.2-2.6-6.6 1.2Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"></path>
+        </svg>
+      </p>
+      <h1 class="gift-title mt-4 font-display font-extrabold leading-[0.95] tracking-[-0.04em] text-foam text-balance">
+        {t('gift.heading')}
+      </h1>
+      <p class="mt-4 max-w-[40ch] text-base leading-relaxed text-foam-dim md:text-lg">
+        {t('gift.intro')}
+      </p>
+    </header>
+
+    <ol class="gift-list mt-8 list-none p-0 md:mt-12">
+      {
+        giftTools.map((tool, i) => {
+          const copy = tool.copy[lang];
+          return (
+            <li class="gift-item" id={tool.id}>
+              <p class="gift-index" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <div class="gift-body min-w-0">
+                <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-foam md:text-4xl">{tool.name}</h2>
+                <p class="mt-3 max-w-[52ch] text-base leading-relaxed text-foam md:text-lg">{copy.does}</p>
+
+                <dl class="gift-meta">
+                  {copy.insteadOf && (
+                    <div>
+                      <dt>{t('gift.instead')}</dt>
+                      <dd>{copy.insteadOf}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>{t('gift.needs')}</dt>
+                    <dd>{copy.needs}</dd>
+                  </div>
+                  <div>
+                    <dt>{t('gift.license')}</dt>
+                    <dd>{tool.license}</dd>
+                  </div>
+                </dl>
+
+                {copy.notes && (
+                  <ul class="gift-notes">
+                    {copy.notes.map((note) => (
+                      <li>
+                        <span class="gift-note-label">{t('gift.note')}</span>
+                        {note}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+                  <a
+                    href={tool.getHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:bg-foam"
+                  >
+                    {t(tool.getKey)}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href={tool.githubHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-12 items-center text-sm font-semibold text-foam no-underline transition-colors hover:text-lime"
+                  >
+                    {t('gift.github')}
+                    <span class="ml-2" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <p class="gift-close mt-14 text-sm leading-relaxed text-foam-dim md:mt-16">
+      <span>{t('gift.close')}</span>
+      <span class="gift-close-links">
+        <a href={sectionHref(lang, 'work')} class="text-foam underline decoration-white/25 underline-offset-4 hover:text-lime hover:decoration-lime">
+          {t('gift.work')}
+        </a>
+        <span aria-hidden="true"> · </span>
+        <a href={sectionHref(lang, 'contact')} class="text-foam underline decoration-white/25 underline-offset-4 hover:text-lime hover:decoration-lime">
+          {t('gift.contact')}
+        </a>
+      </span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .gift-mark {
+    display: inline-flex;
+    color: var(--color-lime);
+  }
+
+  .gift-title {
+    font-size: clamp(1.55rem, 7.2vw, 4.25rem);
+  }
+
+  .gift-close {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.55rem;
+    max-width: 46ch;
+  }
+
+  .gift-close-links {
+    white-space: nowrap;
+  }
+
+  .gift-list {
+    display: grid;
+    gap: 0;
+  }
+
+  .gift-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.85rem 1rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid rgb(244 240 232 / 0.1);
+  }
+
+  .gift-index {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-lime);
+  }
+
+  .gift-meta {
+    display: grid;
+    gap: 1rem;
+    margin: 1.35rem 0 0;
+  }
+
+  .gift-meta dt {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-lime);
+  }
+
+  .gift-meta dd {
+    margin: 0.2rem 0 0;
+    max-width: 52ch;
+    color: var(--color-foam-dim);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .gift-notes {
+    margin: 1.15rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .gift-notes li {
+    max-width: 54ch;
+    color: var(--color-foam-dim);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .gift-note-label {
+    display: inline-block;
+    margin-right: 0.45rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-lime);
+  }
+
+  @media (min-width: 640px) {
+    .gift-item {
+      gap: 1rem 1.5rem;
+      padding: 2.15rem 0;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .gift-item {
+      grid-template-columns: 3.2rem minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+      align-items: start;
+    }
+
+    .gift-body {
+      display: contents;
+    }
+
+    .gift-body h2,
+    .gift-body > p {
+      grid-column: 2;
+    }
+
+    .gift-meta,
+    .gift-notes,
+    .gift-body > div:last-child {
+      grid-column: 3;
+    }
+
+    .gift-meta,
+    .gift-notes {
+      margin-top: 0;
+    }
+
+    .gift-notes {
+      margin-top: 1.15rem;
+    }
+  }
+</style>

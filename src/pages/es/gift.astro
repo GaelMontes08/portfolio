@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GiftPage from '@/components/GiftPage.astro';
+import { giftTools } from '@/data/gift';
+import { giftPath, getLocalizedHome, useTranslations } from '@/i18n/utils';
+import { giftGraph } from '@/lib/seo';
+
+const lang = 'es' as const;
+const t = useTranslations(lang);
+const alternates = { en: giftPath('en'), es: giftPath('es') };
+const title = t('gift.metaTitle');
+const description = t('gift.metaDescription');
+const ogImage = '/og/gift-es.png';
+const jsonLd = giftGraph({
+  lang,
+  path: `${alternates.es}/`,
+  homePath: getLocalizedHome(lang),
+  title,
+  description,
+  image: ogImage,
+  tools: giftTools.map((tool) => ({ name: tool.name, url: tool.getHref })),
+});
+---
+
+<BaseLayout lang={lang} title={title} description={description} alternates={alternates} ogImage={ogImage} jsonLd={jsonLd}>
+  <GiftPage lang={lang} />
+</BaseLayout>

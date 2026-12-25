@@ -159,3 +159,58 @@ export function caseStudyGraph(s: StudyInput) {
     ],
   };
 }
+
+type GiftTool = { name: string; url: string };
+
+/** JSON-LD for the Christmas gift page: WebPage + ItemList of the five tools. */
+export function giftGraph(opts: {
+  lang: Lang;
+  path: string;
+  homePath: string;
+  title: string;
+  description: string;
+  image: string;
+  tools: GiftTool[];
+}) {
+  const url = abs(opts.path);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': url + '#webpage',
+        url,
+        name: opts.title,
+        description: opts.description,
+        inLanguage: opts.lang,
+        isPartOf: { '@id': ids.website },
+        about: { '@id': ids.person },
+        primaryImageOfPage: { '@type': 'ImageObject', url: abs(opts.image), width: 1200, height: 630 },
+        breadcrumb: { '@id': url + '#breadcrumb' },
+        mainEntity: { '@id': url + '#tools' },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': url + '#tools',
+        name: opts.title,
+        numberOfItems: opts.tools.length,
+        itemListElement: opts.tools.map((tool, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: tool.name,
+          url: tool.url,
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': url + '#breadcrumb',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Gael Montes', item: abs(opts.homePath) },
+          { '@type': 'ListItem', position: 2, name: opts.title, item: url },
+        ],
+      },
+      { ...person(opts.lang) },
+      website(opts.lang),
+    ],
+  };
+}

@@ -41,3 +41,7 @@ export const workSegment: Record<Lang, string> = { en: 'work', es: 'trabajo' };
 export function caseStudyPath(lang: Lang, slug: string): string {
   return lang === defaultLang ? `/${workSegment[lang]}/${slug}` : `/${lang}/${workSegment[lang]}/${slug}`;
 }
+
+export function giftPath(lang: Lang): string {
+  return lang === defaultLang ? '/gift' : `/${lang}/gift`;
+}
