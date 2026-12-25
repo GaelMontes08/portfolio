@@ -33,7 +33,7 @@ export const giftTools: GiftTool[] = [
         insteadOf: 'ElevenLabs',
         needs: 'A computer with about 8 GB of RAM to start. A GPU is optional.',
         notes: [
-          'The default voice model weights are non-commercial (CC-BY-NC). Check a model’s licence before client work.',
+          'The default voice model weights are non-commercial (CC-BY-NC). Check a model’s license before client work.',
           'Only clone a voice with the owner’s permission.',
         ],
       },
