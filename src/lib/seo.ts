@@ -214,3 +214,57 @@ export function giftGraph(opts: {
     ],
   };
 }
+
+/** JSON-LD for the 2027 Life Planner guide: WebPage + DigitalDocument for the PDF. */
+export function plannerGraph(opts: {
+  lang: Lang;
+  path: string;
+  homePath: string;
+  title: string;
+  description: string;
+  image: string;
+  pdfPath: string;
+}) {
+  const url = abs(opts.path);
+  const pdfUrl = abs(opts.pdfPath);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': url + '#webpage',
+        url,
+        name: opts.title,
+        description: opts.description,
+        inLanguage: opts.lang,
+        isPartOf: { '@id': ids.website },
+        about: { '@id': ids.person },
+        primaryImageOfPage: { '@type': 'ImageObject', url: abs(opts.image), width: 1200, height: 630 },
+        breadcrumb: { '@id': url + '#breadcrumb' },
+        mainEntity: { '@id': url + '#guide' },
+      },
+      {
+        '@type': 'DigitalDocument',
+        '@id': url + '#guide',
+        name: opts.title,
+        description: opts.description,
+        url: pdfUrl,
+        encodingFormat: 'application/pdf',
+        inLanguage: opts.lang,
+        isAccessibleForFree: true,
+        creator: { '@id': ids.person },
+        author: { '@id': ids.person },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': url + '#breadcrumb',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Gael Montes', item: abs(opts.homePath) },
+          { '@type': 'ListItem', position: 2, name: opts.title, item: url },
+        ],
+      },
+      { ...person(opts.lang) },
+      website(opts.lang),
+    ],
+  };
+}
