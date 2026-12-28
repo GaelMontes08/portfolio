@@ -1,0 +1,104 @@
+---
+const pdfHref = '/2027-Life-Planner-Claude-Guide.pdf';
+const pdfName = '2027-Life-Planner-Claude-Guide.pdf';
+
+const views = [
+  {
+    title: 'Daily Agenda',
+    body: 'Keep tasks, appointments, bills, and daily routines in one calm list so nothing slips through the cracks.',
+  },
+  {
+    title: 'Finance Control',
+    body: 'Track monthly income, expenses, and net savings at a glance — with clear category bars and zero spreadsheets.',
+  },
+  {
+    title: '2027 Goals & Habits',
+    body: 'Watch your big 2027 milestones fill up alongside daily habit streaks that keep you consistent all year.',
+  },
+];
+---
+
+<section class="planner relative isolate pt-[4.5rem]">
+  <div class="hero-bg absolute inset-0" aria-hidden="true">
+    <div class="hero-grid absolute inset-0"></div>
+    <div class="hero-glow absolute inset-0"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-4xl px-5 pb-20 pt-10 md:px-8 md:pb-28 md:pt-16">
+    <header>
+      <h1 class="planner-title font-display font-extrabold leading-[0.95] tracking-[-0.04em] text-foam text-balance">
+        2027 Life Planner Guide — Free with Claude
+      </h1>
+      <p class="mt-5 max-w-[42ch] text-base leading-relaxed text-foam-dim md:text-lg">
+        Build your own 2027 planner in 5 minutes. No subscriptions, no coding, and nothing saved on a server — it lives in your browser.
+      </p>
+    </header>
+
+    <div class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+      <a
+        href={pdfHref}
+        download={pdfName}
+        class="inline-flex min-h-12 items-center justify-center rounded-full bg-lime px-6 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:bg-foam"
+      >
+        Download PDF Guide
+      </a>
+      <a
+        href={pdfHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-12 items-center justify-center text-sm font-semibold text-foam no-underline transition-colors hover:text-lime"
+      >
+        Open PDF in Browser
+        <span class="ml-2" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="mt-14 border-t border-white/10 pt-10 md:mt-16">
+      <h2 class="font-display text-2xl font-bold tracking-[-0.03em] text-foam md:text-3xl">The 3 views you will build</h2>
+      <ul class="planner-views mt-6 list-none p-0">
+        {
+          views.map((view) => (
+            <li>
+              <p class="font-display text-lg font-bold tracking-[-0.02em] text-foam">{view.title}</p>
+              <p class="mt-1 max-w-[52ch] text-base leading-relaxed text-foam-dim">{view.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <p class="mt-14 max-w-[46ch] text-sm leading-relaxed text-foam-dim md:mt-16">
+      Want a custom planner or tool built for you?
+      <a href="/" class="text-foam underline decoration-white/25 underline-offset-4 hover:text-lime hover:decoration-lime">See the portfolio</a>
+      or
+      <a href="/#contact" class="text-foam underline decoration-white/25 underline-offset-4 hover:text-lime hover:decoration-lime">get in touch</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .planner-title {
+    font-size: clamp(2rem, 6.2vw, 3.25rem);
+  }
+
+  .planner-views {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .planner-views li {
+    padding-left: 1.15rem;
+    position: relative;
+  }
+
+  .planner-views li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-lime);
+  }
+</style>

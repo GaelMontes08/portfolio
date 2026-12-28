@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PlannerPage from '@/components/PlannerPage.astro';
+import { getLocalizedHome } from '@/i18n/utils';
+import { plannerGraph } from '@/lib/seo';
+
+const lang = 'en' as const;
+const title = '2027 Life Planner Guide — Free with Claude';
+const description =
+  'Free step-by-step guide to build your own 2027 Life Planner with Claude in 5 minutes. Daily Agenda, Finance Control, and 2027 Goals & Habits — no subscription, no coding.';
+const ogImage = '/og/planner-en.png';
+const pdfPath = '/2027-Life-Planner-Claude-Guide.pdf';
+const jsonLd = plannerGraph({
+  lang,
+  path: '/planner/',
+  homePath: getLocalizedHome(lang),
+  title,
+  description,
+  image: ogImage,
+  pdfPath,
+});
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  alternates={{ en: '/planner', es: '/es/' }}
+  ogImage={ogImage}
+  jsonLd={jsonLd}
+>
+  <PlannerPage />
+</BaseLayout>
