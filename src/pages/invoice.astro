@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import InvoicePage from '@/components/InvoicePage.astro';
+import { getLocalizedHome } from '@/i18n/utils';
+import { plannerGraph } from '@/lib/seo';
+
+const lang = 'en' as const;
+const title = 'Free Invoice App Guide — Build it with Claude';
+const description =
+  'Free step-by-step guide to build your own invoice app with Claude in about 5 minutes. Client and line items, live totals that save in the browser, and one-click PDF download — no coding.';
+const ogImage = '/og/invoice-en.png';
+const pdfPath = '/Free-Invoice-App-Claude-Guide.pdf';
+const jsonLd = plannerGraph({
+  lang,
+  path: '/invoice/',
+  homePath: getLocalizedHome(lang),
+  title,
+  description,
+  image: ogImage,
+  pdfPath,
+});
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  alternates={{ en: '/invoice', es: '/es/' }}
+  ogImage={ogImage}
+  jsonLd={jsonLd}
+>
+  <InvoicePage />
+</BaseLayout>
