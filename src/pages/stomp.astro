@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StompPage from '@/components/StompPage.astro';
+import { getLocalizedHome } from '@/i18n/utils';
+import { plannerGraph } from '@/lib/seo';
+
+const lang = 'en' as const;
+const title = 'Stomp Challenge Guide — Build it with Claude';
+const description =
+  'Free step-by-step guide to build a pixel-art stomp challenge with Claude. Paste the prompt, open the HTML file in Chrome, load a song, and export a vertical 1080×1920 video — no server, no API key, no coding.';
+const ogImage = '/og/stomp-en.png';
+const pdfPath = '/Stomp-Challenge-Claude-Guide.pdf';
+const jsonLd = plannerGraph({
+  lang,
+  path: '/stomp/',
+  homePath: getLocalizedHome(lang),
+  title,
+  description,
+  image: ogImage,
+  pdfPath,
+});
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  alternates={{ en: '/stomp', es: '/es/' }}
+  ogImage={ogImage}
+  jsonLd={jsonLd}
+>
+  <StompPage />
+</BaseLayout>
