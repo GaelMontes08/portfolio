@@ -215,7 +215,7 @@ export function giftGraph(opts: {
   };
 }
 
-/** JSON-LD for the 2027 Life Planner guide: WebPage + DigitalDocument for the PDF. */
+/** JSON-LD for a free PDF guide page: WebPage + DigitalDocument for the PDF. */
 export function plannerGraph(opts: {
   lang: Lang;
   path: string;

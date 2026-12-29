@@ -1,0 +1,104 @@
+---
+const pdfHref = '/Free-Invoice-App-Claude-Guide.pdf';
+const pdfName = 'Free-Invoice-App-Claude-Guide.pdf';
+
+const features = [
+  {
+    title: 'Client & Line Items',
+    body: 'Add your business details, the client name, invoice number, and dates, then add line items with quantity and price.',
+  },
+  {
+    title: 'Live Totals',
+    body: 'The subtotal, optional tax, and total update as you type, and everything stays saved in your browser between visits.',
+  },
+  {
+    title: 'Download PDF',
+    body: 'One click downloads a clean invoice PDF, ready to send. Built free with Claude in about 5 minutes, with no coding.',
+  },
+];
+---
+
+<section class="invoice relative isolate pt-[4.5rem]">
+  <div class="hero-bg absolute inset-0" aria-hidden="true">
+    <div class="hero-grid absolute inset-0"></div>
+    <div class="hero-glow absolute inset-0"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-4xl px-5 pb-20 pt-10 md:px-8 md:pb-28 md:pt-16">
+    <header>
+      <h1 class="invoice-title font-display font-extrabold leading-[0.95] tracking-[-0.04em] text-foam text-balance">
+        Free Invoice App Guide — Build it with Claude
+      </h1>
+      <p class="mt-5 max-w-[42ch] text-base leading-relaxed text-foam-dim md:text-lg">
+        Build your own invoice app in about 5 minutes. No coding, no subscription, and nothing saved on a server — it lives in your browser.
+      </p>
+    </header>
+
+    <div class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+      <a
+        href={pdfHref}
+        download={pdfName}
+        class="inline-flex min-h-12 items-center justify-center rounded-full bg-lime px-6 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:bg-foam"
+      >
+        Download PDF Guide
+      </a>
+      <a
+        href={pdfHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-12 items-center justify-center text-sm font-semibold text-foam no-underline transition-colors hover:text-lime"
+      >
+        Open PDF in Browser
+        <span class="ml-2" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="mt-14 border-t border-white/10 pt-10 md:mt-16">
+      <h2 class="font-display text-2xl font-bold tracking-[-0.03em] text-foam md:text-3xl">What the invoice app does</h2>
+      <ul class="invoice-features mt-6 list-none p-0">
+        {
+          features.map((feature) => (
+            <li>
+              <p class="font-display text-lg font-bold tracking-[-0.02em] text-foam">{feature.title}</p>
+              <p class="mt-1 max-w-[52ch] text-base leading-relaxed text-foam-dim">{feature.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <p class="mt-14 max-w-[46ch] text-sm leading-relaxed text-foam-dim md:mt-16">
+      Want a custom invoice app or tool built for you?{' '}
+      <a href="/" class="text-foam underline decoration-white/25 underline-offset-4 hover:text-lime hover:decoration-lime">See the portfolio</a>
+      {' '}or{' '}
+      <a href="/#contact" class="text-foam underline decoration-white/25 underline-offset-4 hover:text-lime hover:decoration-lime">get in touch</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .invoice-title {
+    font-size: clamp(2rem, 6.2vw, 3.25rem);
+  }
+
+  .invoice-features {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .invoice-features li {
+    padding-left: 1.15rem;
+    position: relative;
+  }
+
+  .invoice-features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-lime);
+  }
+</style>
