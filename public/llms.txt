@@ -8,6 +8,7 @@
 - [Inicio (Español)](https://www.gaelmontes.com/es/): Spanish version of the portfolio with the same sections.
 - [2027 Life Planner Guide](https://www.gaelmontes.com/planner): Free step-by-step PDF guide to build a personal 2027 Life Planner with Claude.
 - [Free Invoice App Guide](https://www.gaelmontes.com/invoice): Free step-by-step PDF guide to build a personal invoice app with Claude.
+- [Stomp Challenge Guide](https://www.gaelmontes.com/stomp): Free step-by-step PDF guide to build a pixel-art stomp challenge video maker with Claude.
 
 ## Case studies
 
